@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://katiparena.com/</loc>
+    <loc>https://katip-arena.vercel.app/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://katiparena.com/#rehber</loc>
+    <loc>https://katip-arena.vercel.app/#rehber</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://katiparena.com/#hakkimizda</loc>
+    <loc>https://katip-arena.vercel.app/#hakkimizda</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://katiparena.com/#gizlilik</loc>
+    <loc>https://katip-arena.vercel.app/#gizlilik</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>

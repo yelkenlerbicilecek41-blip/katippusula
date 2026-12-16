@@ -9,12 +9,12 @@
   // 3) Kök dizindeki ads.txt dosyasını da aynı Publisher ID ile güncelleyin.
   // =====================================================================
   const ADSENSE_CONFIG = {
-    clientId: '', // Örn: 'ca-pub-1234567890123456'
-    showPreviewSlots: true, // clientId boşken yerleşim önizlemesi gösterir
+    clientId: 'ca-pub-8893441897010358',
+    showPreviewSlots: false, // Canlı yayında AdSense Otomatik Reklamlar (Auto Ads) aktif
     slots: {
-      practiceBottom: '', // Yatay Responsive Banner (Hızlı Çalış altı)
-      postExamResult: '', // Sınav Sonuç Tutanağı içi Banner
-      guideInFeed: ''     // 2026 Sınav Rehberi içi Native/Display Banner
+      practiceBottom: '', // İsteğe bağlı manuel birim Slot ID
+      postExamResult: '',
+      guideInFeed: ''
     }
   };
 
