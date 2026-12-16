@@ -1714,6 +1714,10 @@
 
         <div id="ad-slot-post-exam" class="ad-slot-container no-print"></div>
 
+        <p style="font-size:0.74rem;color:var(--text-dim);margin:8px 0 12px;text-align:center">
+          Bilgi Notu: Bu tutanak KatipPusula çalışma simülasyonu tarafından üretilmiştir; resmi kurum belgesi niteliği taşımaz.
+        </p>
+
         <div class="result-actions no-print">
           ${r.wasCoach ? '<button class="btn-primary" id="res-back-coach">🧠 Kişisel Koç Raporuna Dön →</button>' : '<button class="btn-primary" id="res-next">🎲 Yeni Sınav Metniyle Devam Et</button>'}
           <button class="btn-secondary" id="res-retry">↺ Aynı Metni Tekrarla</button>

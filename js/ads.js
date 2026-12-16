@@ -123,8 +123,13 @@
     bar.innerHTML = `
       <div class="kcm-backdrop"></div>
       <div class="kcm-card">
-        <div class="kcm-badge">KVKK VE ÇEREZ TERCİHİ</div>
-        <h3>Devam Etmeden Önce Çerez Tercihinizi Seçin</h3>
+        <div class="kcm-head">
+          <img class="kcm-logo" src="logo.png" alt="KatipPusula Logosu" />
+          <div>
+            <div class="kcm-badge">KVKK VE ÇEREZ TERCİHİ</div>
+            <h3>Devam Etmeden Önce Çerez Tercihinizi Seçin</h3>
+          </div>
+        </div>
         <p>
           <strong>KatipPusula</strong>, klavye hızı ve çalışma istatistiklerinizi yalnızca kendi tarayıcınızda saklar;
           ücretsiz hizmeti sürdürebilmek için ise <strong>Google AdSense</strong> reklam çerezlerinden yararlanır.

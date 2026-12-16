@@ -609,13 +609,21 @@
       `
     },
     kosullar: {
-      title: '📜 Kullanım Koşulları & Sorumluluk Reddi',
+      title: 'Yasal Uyarı, Kullanım Koşulları & Sorumluluk Reddi',
       html: `
-        <p>KatipPusula, Adalet Bakanlığı tarafından yapılan resmi sınavların yerine geçmeyen bağımsız bir eğitim ve hazırlık simülatörüdür.</p>
+        <p><strong>KatipPusula</strong> web platformunu kullanarak aşağıdaki yasal uyarı ve kullanım koşullarını kabul etmiş sayılırsınız:</p>
+        <h3>1. Resmi Kurumlarla Bağlantısızlık Beyanı</h3>
+        <p>KatipPusula tamamen bağımsız ve ücretsiz bir eğitim/alıştırma platformudur. <strong>T.C. Adalet Bakanlığı</strong>, <strong>Personel Genel Müdürlüğü (PGM)</strong>, <strong>Bilgi İşlem Genel Müdürlüğü (BİGM)</strong> veya herhangi bir adli/idari komisyon ile hiçbir resmi bağı, ortaklığı veya yetkisi bulunmamaktadır.</p>
+        <h3>2. Sorumluluk Reddi (Simülasyon Niteliği)</h3>
         <ul>
-          <li>Resmi sınav kuralları, barajlar ve başvuru şartları için her zaman T.C. Adalet Bakanlığı Personel Genel Müdürlüğü (PGM) ve ilgili komisyonların güncel duyuruları esas alınmalıdır.</li>
-          <li>Platformdaki tüm özgün alıştırma metinleri, analiz araçları ve oyun modları eğitim amaçlıdır.</li>
-          <li>Online oyun odalarında genel ahlaka ve saygı kurallarına aykırı takma ad kullanımı yasaktır.</li>
+          <li>Platformdaki 3 dakikalık süre, 90 kelime barajı, %25 hata oranı ve 21 kelime atlama kontrolleri güncel yönetmelik esas alınarak hazırlanan birer <strong>çalışma simülasyonudur</strong>; gerçek sınav yazılımı veya resmi sınav sonucu yerine geçmez.</li>
+          <li>Sınav kuralları, barajlar, başvuru şartları ve tarihler için yalnızca resmi kurumların yayımladığı güncel duyurular geçerlidir. KatipPusula, sınav sonuçlarından veya olası kural değişikliklerinden doğabilecek hiçbir doğrudan ya da dolaylı zarardan sorumlu tutulamaz.</li>
+        </ul>
+        <h3>3. İçerik, Fikri Mülkiyet ve Kullanıcı Sorumluluğu</h3>
+        <ul>
+          <li>Arşivdeki yerleşik alıştırma metinleri eğitim amaçlı özgün çalışma metinleridir. Kullanıcının kendi yüklediği <code>.txt</code> metinler yalnızca kullanıcının kendi tarayıcısında (<code>localStorage</code>) tutulur; sunucularımıza yüklenmez.</li>
+          <li>Online düello ve çok oyunculu odalarda genel ahlaka, yasalara ve kişilik haklarına aykırı takma ad kullanımı yasaktır; kullanıcı kaynaklı takma adlardan doğan sorumluluk kullanıcıya aittir.</li>
+          <li>Platform yazılımı ve özgün arayüz unsurları izinsiz kopyalanamaz veya ticari amaçla yeniden dağıtılamaz.</li>
         </ul>
       `
     },

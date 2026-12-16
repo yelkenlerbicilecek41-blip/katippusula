@@ -1,17 +1,17 @@
 {
   "name": "KatipPusula — Zabıt Katipliği Sınav Simülatörü",
   "short_name": "KatipPusula",
-  "description": "2026 Adalet Bakanlığı Zabıt Katipliği 3 dakika sınav simülasyonu, F & Q on parmak dersleri, kişisel koç ve online düellolar.",
+  "description": "2026 Zabıt Katipliği 3 dakika sınav simülasyonu, F & Q on parmak dersleri, kişisel koç ve online düellolar.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b0e14",
-  "theme_color": "#f59e0b",
+  "background_color": "#0c0f14",
+  "theme_color": "#d4a24c",
   "lang": "tr",
   "icons": [
     {
-      "src": "og-image.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
     }
   ]
 }
