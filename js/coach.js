@@ -610,7 +610,7 @@
           <div class="cw-head">
             <div>
               <h3>📅 Bugünkü Kişiye Özel Antrenman Programın</h3>
-              <p>Senin verilerine göre her gün yeniden oluşturulan 4 adımlık profesyonel rutin (${doneStepsCount}/4 tamamlandı · Hepsini bitir: <strong>+100 Bonus XP</strong>)</p>
+              <p>Senin verilerine göre her gün yeniden oluşturulan 4 adımlık profesyonel rutin (${doneStepsCount}/4 tamamlandı · Hepsini bitir: <strong>+40 Bonus XP</strong>)</p>
             </div>
             <div class="cw-prog-pill mono">%${workoutPct}</div>
           </div>

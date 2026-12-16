@@ -556,7 +556,7 @@
           <!-- Official Console Header Bar -->
           <div class="ec-header">
             <div class="ec-id-block">
-              <span class="ec-seal">🏛️ T.C. ADALET BAKANLIĞI · BİGM ONPARMAK SINAVI (2026 GÜNCEL)</span>
+              <span class="ec-seal">T.C. ADALET BAKANLIĞI · BİGM ONPARMAK SINAVI (2026)</span>
               <div class="ec-meta-row">
                 <strong id="prac-text-title">Metin yükleniyor...</strong>
                 <span class="ec-tag mono" id="ec-format-tag">2026 PGM · İmlasız · 300 Kelime</span>
@@ -575,10 +575,10 @@
                 <button class="btn-ghost btn-xs" id="ec-font-dec">A-</button>
                 <button class="btn-ghost btn-xs" id="ec-font-inc">A+</button>
               </div>
-              <button class="btn-secondary btn-sm" id="ec-kura-btn" title="Gerçek sınav provası: Otomatik kura ile kapalı metin çek + klavye ısınma kontrolü">🎰 Kura Provası</button>
-              <button class="btn-ghost btn-sm" id="prac-restart-same" title="Sınavı sıfırla (Esc)">↺ Sıfırla</button>
-              <button class="btn-ghost btn-sm" id="prac-new-text" title="Rastgele başka sınav metni getir">🎲 Metin</button>
-              <button class="btn-primary btn-sm hidden" id="ec-finish-now" title="Sınavı şimdi bitir ve resmi tutanağı gör">⏹️ Bitir & Tutanak</button>
+              <button class="btn-secondary btn-sm" id="ec-kura-btn" title="Gerçek sınav provası: Otomatik kura ile kapalı metin çek + klavye ısınma kontrolü">Kura Provası</button>
+              <button class="btn-ghost btn-sm" id="prac-restart-same" title="Sınavı sıfırla (Esc)">Sıfırla</button>
+              <button class="btn-ghost btn-sm" id="prac-new-text" title="Rastgele başka sınav metni getir">Yeni Metin</button>
+              <button class="btn-primary btn-sm hidden" id="ec-finish-now" title="Sınavı şimdi bitir ve resmi tutanağı gör">Bitir &amp; Tutanak</button>
             </div>
           </div>
 
@@ -604,9 +604,9 @@
           <!-- Official 2026 Rules Status Micro-Strip -->
           <div class="ec-rules-bar">
             <div class="ec-rule-pills">
-              <span class="erp-item">🎯 Baraj: <strong>90 Doğru (Tekrarsız)</strong></span>
-              <span class="erp-item">⚖️ 2026 Hata Sınırı: <strong>≤ %25</strong></span>
-              <span class="erp-item">⏭️ Atlama Sınırı: <strong>Maks 21 Kelime (22+ Elenir)</strong></span>
+              <span class="erp-item">Baraj: <strong>90 Doğru (Tekrarsız)</strong></span>
+              <span class="erp-item">Hata Sınırı: <strong>≤ %25</strong></span>
+              <span class="erp-item">Atlama: <strong>Maks 21 Kelime (22+ Elenir)</strong></span>
             </div>
             <div class="ec-live-counters mono" id="ec-live-counters">
               <span>Yazılan: <strong id="prac-typed-count">0</strong> kelime</span>
@@ -617,7 +617,7 @@
           <!-- BOX 1: TOP FIXED READING TEXT BOX (ÜST KUTU) -->
           <div class="exam-pane exam-source-pane">
             <div class="ep-head">
-              <span class="ep-label">📄 1. SINAV METNİ (OKUMA ALANI)</span>
+              <span class="ep-label">1. SINAV METNİ (OKUMA ALANI)</span>
               <span class="ep-hint" id="ec-mode-hint">Gerçek sınav modu: renkli ipucu kapalı — gözünle takip edip alt kutuya yaz</span>
             </div>
             <div class="exam-source-box" id="exam-source-box" aria-label="Sınav Metni Okuma Alanı"></div>
@@ -626,7 +626,7 @@
           <!-- BOX 2: BOTTOM FREE-TYPING EXAM BOX (ALT KUTU) -->
           <div class="exam-pane exam-input-pane" id="prac-stage">
             <div class="ep-head">
-              <span class="ep-label">⌨️ 2. YAZIM ALANI</span>
+              <span class="ep-label">2. YAZIM ALANI</span>
               <span class="ep-status" id="prac-blur-hint"><span class="idle-dot"></span> İlk harfe bastığın anda 3 dakikalık sınav otomatik başlar</span>
             </div>
             <textarea

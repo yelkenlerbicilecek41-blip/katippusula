@@ -4,13 +4,13 @@
   const STORAGE_KEY = 'katip_arena_profile_v1';
 
   const RANKS = [
-    { minXp: 0, title: 'Stajyer Katip', badge: '🌱', color: '#94a3b8' },
-    { minXp: 250, title: 'Aday Katip', badge: '📝', color: '#38bdf8' },
-    { minXp: 700, title: 'Zabıt Katibi', badge: '⚖️', color: '#10b981' },
-    { minXp: 1500, title: 'Kıdemli Katip', badge: '📜', color: '#eab308' },
-    { minXp: 2800, title: 'Başkatip', badge: '🏛️', color: '#f97316' },
-    { minXp: 4800, title: 'Yazı İşleri Müdürü', badge: '👑', color: '#a855f7' },
-    { minXp: 8000, title: 'Efsane On Parmak', badge: '⚡', color: '#f43f5e' }
+    { minXp: 0, title: 'Stajyer Katip', badge: '🌱', color: '#64748b' },
+    { minXp: 1200, title: 'Aday Katip', badge: '📝', color: '#0284c7' },
+    { minXp: 3600, title: 'Zabıt Katibi', badge: '⚖️', color: '#059669' },
+    { minXp: 9000, title: 'Kıdemli Katip', badge: '📜', color: '#b4832c' },
+    { minXp: 20000, title: 'Başkatip', badge: '🏛️', color: '#c2410c' },
+    { minXp: 45000, title: 'Yazı İşleri Müdürü', badge: '👑', color: '#7c3aed' },
+    { minXp: 90000, title: 'Efsane On Parmak', badge: '⚡', color: '#be123c' }
   ];
 
   const AVATARS = ['⚖️', '🏛️', '⌨️', '📜', '🦅', '⚡', '🔥', '🎯', '🦁', '🦉'];
@@ -55,7 +55,7 @@
       id: 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4),
       name: randomNick(),
       avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)],
-      theme: 'obsidian',
+      theme: 'paper',
       preferredLayout: 'F',     // 'F' or 'Q' (for lessons/guide/heatmap)
       virtualKeyboard: 'system', // 'system', 'F', 'Q'
       soundEnabled: true,
@@ -268,7 +268,7 @@
       profile.best3MinWords = result.correctWords;
     }
 
-    const xpGain = Math.max(15, Math.round((result.correctWords || 0) * 1.4 + (result.accuracy >= 95 ? 25 : 0)));
+    const xpGain = Math.max(5, Math.round((result.correctWords || 0) * 0.35 + (result.accuracy >= 96 ? 10 : 0) + (result.passed ? 15 : 0)));
     profile.xp += xpGain;
 
     profile.history.unshift({
@@ -391,10 +391,10 @@
       dw.completedSteps.push(stepId);
       if (dw.completedSteps.length >= 4 && !dw.bonusAwarded) {
         dw.bonusAwarded = true;
-        profile.xp += 100;
+        profile.xp += 40;
         unlockAchievement('coach_plan');
         document.dispatchEvent(new CustomEvent('ka:toast', {
-          detail: { icon: '🧠', title: 'Günlük Koç Programı Tamamlandı!', sub: '+100 Bonus XP kazandın!' }
+          detail: { icon: '🧠', title: 'Günlük Koç Programı Tamamlandı!', sub: '+40 Bonus XP kazandın!' }
         }));
       }
       save();
@@ -433,7 +433,7 @@
     touchStreak();
     const prev = profile.lessonStars[lessonId] || 0;
     if (stars > prev) profile.lessonStars[lessonId] = stars;
-    const xpGain = 35 + stars * 15;
+    const xpGain = 12 + stars * 6;
     profile.xp += xpGain;
     if (keyMap) recordKeystrokes(keyMap);
 
@@ -452,7 +452,7 @@
     profile.totalWordsTyped += correctWords || 0;
     if (wpm > profile.bestWpm) profile.bestWpm = wpm;
 
-    const xpGain = (won ? 85 : 35) + Math.round((correctWords || 0) * 0.8);
+    const xpGain = (won ? 35 : 12) + Math.min(35, Math.round((correctWords || 0) * 0.25));
     profile.xp += xpGain;
     if (won) unlockAchievement('duel_win');
 
@@ -465,7 +465,7 @@
     touchStreak();
     const isRecord = score > (profile.gameScores[gameKey] || 0);
     if (isRecord) profile.gameScores[gameKey] = score;
-    const xpGain = Math.min(140, Math.max(20, Math.round(score / 18)));
+    const xpGain = Math.min(45, Math.max(8, Math.round(score / 60)));
     profile.xp += xpGain;
 
     if (gameKey === 'rain' && score >= 1500) unlockAchievement('rain_1500');
@@ -480,8 +480,8 @@
   function recordMpGameResult(mpType, won, metricVal, wordsTyped) {
     touchStreak();
     profile.totalWordsTyped += wordsTyped || 0;
-    let xpGain = won ? 95 : 40;
-    xpGain += Math.min(60, Math.round((wordsTyped || 0) * 0.9));
+    let xpGain = won ? 35 : 15;
+    xpGain += Math.min(25, Math.round((wordsTyped || 0) * 0.3));
     profile.xp += xpGain;
 
     if (mpType === 'bomb' && won) {
