@@ -128,7 +128,7 @@
       <div class="kcm-backdrop"></div>
       <div class="kcm-card">
         <div class="kcm-head">
-          <img class="kcm-logo" src="logo.png" alt="KatipPusula Logosu" />
+          <img class="kcm-logo" src="logo.png" width="42" height="42" alt="KatipPusula Logosu" style="width:42px;height:42px;object-fit:contain;display:block;" />
           <div>
             <div class="kcm-badge">KVKK VE ÇEREZ TERCİHİ</div>
             <h3>Devam Etmeden Önce Çerez Tercihinizi Seçin</h3>
