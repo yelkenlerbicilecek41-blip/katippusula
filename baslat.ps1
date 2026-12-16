@@ -56,6 +56,9 @@ try {
       if ([string]::IsNullOrWhiteSpace($RelPath)) { $RelPath = "index.html" }
       $SafeRel = $RelPath -replace '\.\.', ''
       $FullPath = Join-Path $Root ($SafeRel -replace '/', '\')
+      if ((-not (Test-Path $FullPath)) -and (Test-Path "$FullPath.html")) {
+        $FullPath = "$FullPath.html"
+      }
 
       if ((Test-Path $FullPath) -and -not (Get-Item $FullPath).PSIsContainer) {
         $Ext = [System.IO.Path]::GetExtension($FullPath).ToLowerInvariant()

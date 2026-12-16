@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Online Klavye Düellosu &amp; Katiplik Oyunları — Arkadaşınla Yarış | KatipPusula</title>
-  <meta name="description" content="Gerçek zamanlı 1v1 online klavye düellosu, özel oda kurma ve 4 çok oyunculu zabıt katibi oyunu: İtiraz Bombası, Adalet Terazisi, Kelime Kalesi ve Bayrak Yarışı." />
+  <meta name="description" content="Gerçek zamanlı 1v1 online klavye düellosu, özel oda kurma ve 7 eğlenceli katiplik oyunu: İtiraz Bombası, Adalet Terazisi, Kelime Kalesi, Bayrak Yarışı, Dosya Yağmuru ve Hakim Diktesi." />
   <meta name="keywords" content="online klavye düellosu, klavye hız yarışı, arkadaşla klavye yarışı, zabıt katibi oyunları, çok oyunculu yazma oyunu" />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="dx2meJjzUptGQ_VwO6K_6lSvUSo-84I4Nifas-cG9dY" />
@@ -12,19 +12,48 @@
   <link rel="canonical" href="https://katippusula.vercel.app/online-klavye-duellosu" />
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="tr_TR" />
-  <meta property="og:title" content="Online Klavye Düellosu &amp; Parti Oyunları | KatipPusula" />
-  <meta property="og:description" content="Kayıtsız, ücretsiz 1v1 online düello ve 4 eğlenceli çok oyunculu klavye oyunu." />
+  <meta property="og:title" content="Online Klavye Düellosu &amp; Katiplik Oyunları | KatipPusula" />
+  <meta property="og:description" content="Kayıtsız, ücretsiz 1v1 online düello ve 7 eğlenceli çok oyunculu ve tekli klavye oyunu." />
   <meta property="og:url" content="https://katippusula.vercel.app/online-klavye-duellosu" />
-  <meta property="og:image" content="https://katippusula.vercel.app/og-image.svg" />
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="stylesheet" href="css/styles.css?v=20261216b" />
+  <meta property="og:image" content="https://katippusula.vercel.app/og-image.png" />
+  <link rel="icon" type="image/png" href="logo-icon.png" />
+  <link rel="apple-touch-icon" href="logo-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20261216c" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "KatipPusula", "item": "https://katippusula.vercel.app/" },
-      { "@type": "ListItem", "position": 2, "name": "Online Klavye Düellosu", "item": "https://katippusula.vercel.app/online-klavye-duellosu" }
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "KatipPusula", "item": "https://katippusula.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Online Klavye Düellosu", "item": "https://katippusula.vercel.app/online-klavye-duellosu" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Online klavye düellosu için kayıt olmak gerekiyor mu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hayır. Takma adınızı seçtikten sonra hızlı eşleşmeye katılabilir veya özel oda kodu oluşturup arkadaşlarınızla anında aynı metinde yarışabilirsiniz."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Online oyun ve düello çalışmak sınav hızını nasıl artırır?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sınav salonundaki rekabet ve süre baskısı evde tek başına çalışırken hissedilmez. Gerçek rakiplere ve zorlu yapay zekâ botlarına karşı yarışmak adrenalin altında hata yapmama refleksi kazandırır."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -33,18 +62,18 @@
   <header class="app-header">
     <div class="header-inner">
       <a class="brand" href="/" style="text-decoration:none;color:inherit">
-        <div class="brand-mark"><img src="logo.png" width="34" height="34" alt="KatipPusula Resmi Logosu" style="width:34px;height:34px;object-fit:cover;object-position:50% 24%;display:block;" /></div>
+        <div class="brand-mark"><img src="logo-icon.png" width="34" height="34" alt="KatipPusula Resmi Logosu" style="width:34px;height:34px;object-fit:contain;display:block;" /></div>
         <div class="brand-text">
           <strong>KatipPusula</strong>
           <small>On Parmak · Koç · Düello</small>
         </div>
       </a>
       <nav class="nav-tabs" aria-label="Sayfa Menüsü">
-        <a class="nav-tab" href="/" style="text-decoration:none">⚡ Sınav Simülatörü</a>
-        <a class="nav-tab" href="/zabit-katibi-sinav-metinleri" style="text-decoration:none">📚 Sınav Metinleri</a>
-        <a class="nav-tab" href="/3-dakika-klavye-hiz-testi" style="text-decoration:none">⏱️ 3 Dk Hız Testi</a>
-        <a class="nav-tab" href="/f-klavye-on-parmak-dersleri" style="text-decoration:none">🎓 F Klavye Dersleri</a>
-        <a class="nav-tab active" href="/online-klavye-duellosu" style="text-decoration:none">⚔️ Online Düello</a>
+        <a class="nav-tab" href="/" style="text-decoration:none">Sınav Simülatörü</a>
+        <a class="nav-tab" href="/zabit-katibi-sinav-metinleri" style="text-decoration:none">Sınav Metinleri</a>
+        <a class="nav-tab" href="/3-dakika-klavye-hiz-testi" style="text-decoration:none">3 Dk Hız Testi</a>
+        <a class="nav-tab" href="/f-klavye-on-parmak-dersleri" style="text-decoration:none">F Klavye Dersleri</a>
+        <a class="nav-tab active" href="/online-klavye-duellosu" style="text-decoration:none">Online Düello</a>
       </nav>
     </div>
   </header>
@@ -52,60 +81,96 @@
   <main class="seo-guide-section" style="margin-top:24px">
     <div class="sgs-inner">
       <div class="sgs-head">
-        <span class="sgs-badge">⚔️ GERÇEK ZAMANLI ÇOK OYUNCULU ARENA</span>
-        <h1>Online Klavye Düellosu &amp; Eğlenceli Zabıt Katibi Oyunları</h1>
+        <span class="sgs-badge">GERÇEK ZAMANLI ARENA · 1V1 DÜELLO &amp; 7 OYUN</span>
+        <h1>Online Klavye Düellosu &amp; Çok Oyunculu Katiplik Oyunları</h1>
         <p class="sgs-lead">
-          Sadece tek başına çalışmak yerine diğer Zabıt Katibi adaylarıyla veya arkadaşlarınla özel oda kurup
-          gerçek zamanlı yarış. Stres altında parmak hızını ve soğukkanlılığını geliştir!
+          Evde rahat ortamda 130 kelime yazıp sınav salonunda heyecandan 95'e düşmemek için gerçek rakiplerle, özel oda
+          turnuvalarıyla ve yapay zekâ rakiplerle stres altında yazma dayanıklılığı kazan.
         </p>
         <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn-primary" href="/?tab=duel" style="text-decoration:none">⚔️ Online Düelloya Gir</a>
-          <a class="btn-secondary" href="/?tab=games" style="text-decoration:none">🎮 7 Klavye Oyununu Aç</a>
+          <a class="btn-primary" href="/?tab=duel" style="text-decoration:none">Online Düelloya Gir</a>
+          <a class="btn-secondary" href="/?tab=games" style="text-decoration:none">7 Klavye Oyununu Aç</a>
         </div>
       </div>
 
       <div class="sgs-cards">
         <article class="sgs-card">
-          <h2>💣 İtiraz Bombası &amp; Kelime Kalesi</h2>
+          <h2>İtiraz Bombası &amp; Kelime Kalesi</h2>
           <p>
-            Süre dolmadan kelimeyi yazıp bombayı rakibine pasla veya Battle Royale modunda ayakta kalan son katip ol.
+            Süre dolmadan hukuk kelimesini yazıp bombayı rakibine pasla veya Battle Royale modunda son ayakta kalan katip ol.
             Her tur hızlanan tempoyla reflekslerini keskinleştir.
           </p>
         </article>
         <article class="sgs-card">
-          <h2>⚖️ Adalet Terazisi &amp; Bayrak Yarışı</h2>
+          <h2>Adalet Terazisi &amp; Bayrak Yarışı</h2>
           <p>
-            Takımlar halinde halat çekme yarışına katıl ya da 4x4 bayrak yarışında arkadaşlarına bayrağı devret.
-            Özel oda koduyla 2–8 kişilik grup çalışması yap.
+            Takımlar halinde halat çekme yarışına katıl ya da 4x4 bayrak yarışında arkadaşına bayrağı devret.
+            Tek tıkla özel oda kodu oluşturup 2–8 kişilik grup çalışması başlat.
           </p>
         </article>
         <article class="sgs-card">
-          <h2>🤖 5 Zorlukta Yapay Zekâ Botları</h2>
+          <h2>5 Zorlukta Yapay Zekâ Botları</h2>
           <p>
-            Stajyer Katip'ten Efsane OnParmak'a (170+ kelime) kadar 5 farklı hız seviyesinde botlarla tek başına da gerçek zamanlı yarış provası yap.
+            Stajyer Bot'tan (~96 kel/3dk) Efsane OnParmak Bot'a (~252 kel/3dk) kadar 5 kademede hız rakipleriyle
+            canlı ilerleme çubuğu eşliğinde tempo provası yap.
           </p>
         </article>
+      </div>
+
+      <div id="ad-slot-guide" class="ad-slot-container"></div>
+
+      <div class="page-prose">
+        <section>
+          <h2>Sınav Salonu Stresiyle Başa Çıkmanın En Etkili Yolu</h2>
+          <p>
+            Zabıt, İcra ve CTE Katipliği adaylarının en sık yaşadığı sorun, gerçek sınav anındaki yüksek nabız ve yan masalardan gelen
+            klavye seslerinin yol açtığı odak dağılmasıdır. Ev ortamında yalnızca statik metinlere bakarak çalışmak bu baskıyı simüle etmez.
+          </p>
+          <p>
+            KatipPusula'daki <strong>Online Düello</strong> ve <strong>3 Tekli Arcade Modu</strong> (<em>Dosya Yağmuru</em>, <em>Hakim Diktesi</em>,
+            <em>Saniye Avı &amp; Kusursuz Seri</em>) beyni zaman kısıtı altında hızlı kelime tanımaya zorlar.
+            Özellikle <strong>Hakim Diktesi</strong> modu cümle bazlı işitsel/görsel dikte odaklanmasını güçlendirirken,
+            <em>Saniye Avı</em> tek hatada seriyi bozarak hatasız yazım alışkanlığı kazandırır.
+          </p>
+        </section>
+      </div>
+
+      <div class="sgs-faq">
+        <h2>Sıkça Sorulan Sorular</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Online klavye düellosu için kayıt olmak gerekiyor mu?</summary>
+            <p>Hayır. Takma adınızı seçtikten sonra hızlı eşleşmeye katılabilir veya özel oda kodu oluşturup arkadaşlarınızla anında aynı metinde yarışabilirsiniz.</p>
+          </details>
+          <details>
+            <summary>Online oyun ve düello çalışmak sınav hızını nasıl artırır?</summary>
+            <p>Sınav salonundaki rekabet ve süre baskısı evde tek başına çalışırken hissedilmez. Gerçek rakiplere ve zorlu yapay zekâ botlarına karşı yarışmak adrenalin altında hata yapmama refleksi kazandırır.</p>
+          </details>
+        </div>
       </div>
     </div>
   </main>
 
-  <footer class="app-footer">
+  <footer class="app-footer no-print">
     <div class="footer-inner">
       <div class="footer-brand">
-        <div class="footer-brand-row"><img class="footer-logo" src="logo.png" width="36" height="36" alt="KatipPusula Logosu" style="width:36px;height:36px;object-fit:contain;display:block;" /><div><strong>KatipPusula</strong>
-        <span>2026 Zabıt Katipliği Çalışma, Kişisel Koç ve Online Düello Platformu</span></div></div>
+        <div class="footer-brand-row"><img class="footer-logo" src="logo-icon.png" width="36" height="36" alt="KatipPusula Logosu" style="width:36px;height:36px;object-fit:contain;display:block;" /><div><strong>KatipPusula</strong>
+        <span>2026 Zabıt, İcra ve CTE Katipliği Çalışma, Kişisel Koç ve Online Düello Platformu</span></div></div>
       </div>
-      <nav class="footer-links">
+      <nav class="footer-links" aria-label="Alt Menü">
         <a href="/">Ana Uygulama</a>
         <a href="/zabit-katibi-sinav-metinleri">Sınav Metinleri</a>
         <a href="/3-dakika-klavye-hiz-testi">3 Dk Hız Testi</a>
         <a href="/f-klavye-on-parmak-dersleri">F Klavye Dersleri</a>
-        <a href="/#gizlilik">Gizlilik Politikası</a>
+        <a href="/hakkimizda">Hakkımızda</a>
+        <a href="/gizlilik-politikasi">Gizlilik &amp; KVKK</a>
+        <a href="/kullanim-kosullari">Kullanım Koşulları</a>
+        <a href="/iletisim">İletişim</a>
       </nav>
     </div>
     <p class="footer-legal-disclaimer"><strong>Yasal Uyarı &amp; Sorumluluk Reddi:</strong> KatipPusula bağımsız, ücretsiz bir çalışma simülasyonudur; T.C. Adalet Bakanlığı, PGM veya BİGM ile resmi bir bağı yoktur ve resmi sınav sonucu yerine geçmez.</p>
   </footer>
-  <script defer src="js/ads.js?v=20261216b"></script>
+  <script defer src="js/ads.js?v=20261216c"></script>
   <script>document.addEventListener('DOMContentLoaded', function () { if (window.KA && KA.ads) KA.ads.init(); });</script>
 </body>
 </html>

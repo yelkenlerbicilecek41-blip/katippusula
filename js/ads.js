@@ -128,7 +128,7 @@
       <div class="kcm-backdrop"></div>
       <div class="kcm-card">
         <div class="kcm-head">
-          <img class="kcm-logo" src="logo.png" width="42" height="42" alt="KatipPusula Logosu" style="width:42px;height:42px;object-fit:contain;display:block;" />
+          <img class="kcm-logo" src="logo-icon.png" width="42" height="42" alt="KatipPusula Logosu" style="width:42px;height:42px;object-fit:contain;display:block;" />
           <div>
             <div class="kcm-badge">KVKK VE ÇEREZ TERCİHİ</div>
             <h3>Devam Etmeden Önce Çerez Tercihinizi Seçin</h3>
@@ -148,7 +148,7 @@
           <button class="btn-primary" id="kcb-accept">Tümünü Kabul Et ve Devam Et</button>
         </div>
         <div class="kcm-foot">
-          <a href="#gizlilik" data-legal-open="gizlilik">Gizlilik Politikası ve KVKK Aydınlatma Metni</a>
+          <a href="/gizlilik-politikasi" data-legal-open="gizlilik">Gizlilik Politikası ve KVKK Aydınlatma Metni</a>
         </div>
       </div>
     `;
@@ -161,7 +161,7 @@
         e.preventDefault();
         KA.app.openLegalModal('gizlilik');
       } else {
-        window.location.href = '/#gizlilik';
+        window.location.href = '/gizlilik-politikasi';
       }
     });
   }

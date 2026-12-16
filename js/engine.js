@@ -493,8 +493,8 @@
         <div class="archive-drawer hidden" id="prac-archive-drawer">
           <div class="ad-head">
             <div>
-              <h3>📚 Zabıt Katipliği Sınav Metni Arşivi (<span id="ad-total-count">0</span> Metin)</h3>
-              <small>Adalet Bakanlığı PGM müfredatı (Ceza, Muhakeme & Usul, Anayasa, İmla) + Kendi içe aktardığın kitapçıklar</small>
+              <h3>📚 Katiplik Sınav Metni Arşivi (<span id="ad-total-count">0</span> Metin)</h3>
+              <small>Adalet Bakanlığı Zabıt, İcra ve CTE Katipliği müfredatı + Kendi içe aktardığın kitapçıklar</small>
             </div>
             <div class="ad-head-actions">
               <button class="btn-secondary btn-sm" id="ad-import-toggle">📂 .TXT / Kitapçık İçe Aktar</button>
@@ -523,6 +523,8 @@
               <button class="pill-btn" data-f="ceza">Ceza Hukuku</button>
               <button class="pill-btn" data-f="usul">Muhakeme & Usul</button>
               <button class="pill-btn" data-f="anayasa">Anayasa & İdare</button>
+              <button class="pill-btn" data-f="icra">İcra Katipliği</button>
+              <button class="pill-btn" data-f="cte">CTE (Cezaevi)</button>
               <button class="pill-btn" data-f="edebiyat">Edebiyat</button>
               <button class="pill-btn" data-f="zor">Zor İmla</button>
               <button class="pill-btn" data-f="fav">⭐ Favoriler</button>

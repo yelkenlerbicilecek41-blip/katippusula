@@ -630,12 +630,12 @@
     iletisim: {
       title: '✉️ İletişim & Geri Bildirim',
       html: `
-        <p>Öneri, hata bildirimi, metin talebi veya iş birliği için bize aşağıdaki kanallardan ulaşabilirsiniz:</p>
+        <p>Sınav metni önerileri, teknik hata bildirimleri, gizlilik talepleri veya iş birliği için bizimle doğrudan iletişime geçebilirsiniz:</p>
         <ul>
-          <li><strong>E-posta:</strong> <code>iletisim@katippusula.com</code></li>
-          <li><strong>Konu Başlıkları:</strong> Metin Arşivi Önerisi, Teknik Geri Bildirim, Reklam &amp; Sponsorluk</li>
+          <li><strong>Resmi İletişim E-postası:</strong> <code>iletisim@katippusula.com</code></li>
+          <li><strong>Konu Başlıkları:</strong> Metin Arşivi Önerisi, Teknik Geri Bildirim, Gizlilik &amp; KVKK Başvurusu, Reklam İş Birliği</li>
         </ul>
-        <p class="muted-note">Not: Bu alan canlı alan adınıza göre güncellenebilir. Kendi e-posta adresinizi <code>js/app.js</code> içindeki <code>LEGAL_DOCS.iletisim</code> bölümünden düzenleyebilirsiniz.</p>
+        <p>Detaylı iletişim formu ve yönlendirmeler için <a href="/iletisim">İletişim sayfamızı</a> ziyaret edebilirsiniz.</p>
       `
     }
   };

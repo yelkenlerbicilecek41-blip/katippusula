@@ -310,6 +310,70 @@
       title: 'Resmi Yazışma, Sayılar ve Karar Formatı',
       text:
         'Mahkememizin 2026/418 Esas ve 2026/792 Karar sayılı dosyası üzerinde yapılan açık yargılama sonunda gereği düşünüldü. Davacı vekilinin 12 Mart 2026 tarihli dilekçesi, davalı tarafın cevap layihası, 24 Mayıs 2026 tarihli bilirkişi raporu ve toplanan tüm belgeler birlikte incelendi. Dosya kapsamından, taraflar arasında düzenlenen sözleşmede öngörülen yükümlülüklerin kısmen yerine getirildiği, kalan bakiye yönünden ise yasal faiz işletilmesi gerektiği anlaşıldı. Bu itibarla davanın kısmen kabulüne, yargılama giderlerinin haklılık oranına göre paylaştırılmasına, artan gider avansının karar kesinleştiğinde yatırana iadesine, gerekçeli kararın tebliğinden itibaren iki hafta içinde bölge adliye mahkemesi nezdinde istinaf kanun yolu açık olmak üzere hazır bulunan tarafların yüzüne karşı açıkça okunup usulen anlatıldı.'
+    },
+
+    // === İCRA KATİPLİĞİ METİNLERİ (3 METİN) ===
+    {
+      id: 'icra-01',
+      code: 'ICRA-01',
+      era: 'İcra Katipliği',
+      category: 'icra',
+      difficulty: 'orta',
+      title: 'Ödeme Emri, İtiraz ve Takibin Kesinleşmesi',
+      text:
+        'Alacaklının yetkili icra müdürlüğüne yazılı veya elektronik ortamda sunduğu takip talebi üzerine icra dairesi borçluya derhal bir ödeme emri düzenleyerek tebliğe çıkarır. Ödeme emrinde alacaklının ve borçlunun kimlik bilgileri, talep edilen alacağın tutarı, işlemiş ve işleyecek faiz oranları ile alacağın dayandığı belge açıkça gösterilir. Borçlu, ödeme emrinin kendisine tebliğ edildiği tarihten itibaren yasal yedi günlük süre içinde icra dairesine başvurarak borca, imzaya veya yetkiye itiraz edebilir. Süresi içinde usulüne uygun biçimde yapılan itiraz takibi kendiliğinden durdurur ve alacaklının takibe devam edebilmesi için itirazın iptali veya kaldırılması yoluna başvurması gerekir. Borçlu belirtilen yasal sürede herhangi bir itirazda bulunmaz ve borcu da ödemezse takip kesinleşir. Kesinleşen takip aşamasında icra katibi dosya evrakını eksiksiz düzenler, tebligat parçalarını kontrol eder ve alacaklı vekilinin taleplerini icra müdürünün onayına sunarak haciz hazırlıklarını gecikmeksizin tamamlar.'
+    },
+    {
+      id: 'icra-02',
+      code: 'ICRA-02',
+      era: 'İcra Katipliği',
+      category: 'icra',
+      difficulty: 'zor',
+      title: 'Haciz İşlemleri, Kıymet Takdiri ve Satış Usulü',
+      text:
+        'Takibin kesinleşmesinin ardından alacaklının talebi üzerine borçlunun malvarlığına yönelik sorgulamalar yapılarak hacze kabil taşınır, taşınmaz ve alacakları tespit edilir. İcra müdürlüğü tarafından fiilen veya kayden uygulanan haciz işleminde borçlunun ve ailesinin yaşamını sürdürmesi için zorunlu eşyalar kanun gereği haczedilemez. Mahcuz malların muhafazası ve değer tespiti sırasında düzenlenen haciz tutanağında eşyanın niteliği, adedi, ayırt edici özellikleri ve takdir edilen kıymeti tereddüte yer bırakmayacak biçimde kayda geçirilir. Haczedilen taşınır veya taşınmazlar üzerinde üçüncü kişilerin mülkiyet ya da rehin hakkı iddia etmesi halinde istihkak prosedürü işletilir. Satış aşamasına gelindiğinde elektronik satış portalı üzerinden ilan hazırlanır, artırma tarihleri duyurulur ve ihale süreci mevzuatta öngörülen sürelere uygun şekilde yürütülür. İcra dairelerindeki tüm müzekkere, kıymet takdiri tebliği ve sıra cetveli yazışmalarında katibin dikkati hak kayıplarını önler.'
+    },
+    {
+      id: 'icra-03',
+      code: 'ICRA-03',
+      era: 'İcra Katipliği',
+      category: 'icra',
+      difficulty: 'orta',
+      title: 'İlamlı İcra, İcra Kefaleti ve Tahliye Süreçleri',
+      text:
+        'Mahkemelerce verilmiş kesin veya icrası teminat karşılığında mümkün olan ilamların yerine getirilmesi amacıyla başvurulan yol ilamlı icra takibi olarak adlandırılır. İlamlı takiplerde borçluya ödeme emri yerine icra emri tebliğ edilir ve borçlu yalnızca itfa, imhal veya zamanaşımı gibi sınırlı sebeplere dayanarak icranın geri bırakılmasını isteyebilir. Para alacaklarının yanı sıra çocukla kişisel ilişki kurulması, taşınır teslimi ve kiralanan taşınmazın tahliyesi gibi konularda da özel takip hükümleri uygulanır. Haciz sırasında üçüncü bir kişinin borcu ödemeyi taahhüt etmesi veya borçluyla birlikte dosya borcuna kefil olması halinde düzenlenen icra kefalet tutanağı ilam niteliğinde güçlü bir hukuki belge sayılır. İcra dairesi personeli tahsil edilen paraların harç ve vergi kesintilerini doğru hesaplamak, reddiyat makbuzlarını düzenlemek ve dosyadaki emanet kayıtlarını şeffaf biçimde tutmakla yükümlüdür.'
+    },
+
+    // === CTE / CEZAEVİ KATİPLİĞİ METİNLERİ (3 METİN) ===
+    {
+      id: 'cte-01',
+      code: 'CTE-01',
+      era: 'CTE (Cezaevi)',
+      category: 'cte',
+      difficulty: 'orta',
+      title: 'Ceza İnfaz Kurumlarında Gözlem ve Sınıflandırma',
+      text:
+        'Ceza infaz kurumlarına kabul edilen hükümlülerin güvenlik düzeyi, barındırma koşulları ve katılacakları iyileştirme programlarının doğru belirlenmesi amacıyla kapsamlı bir gözlem ve sınıflandırma süreci yürütülür. Kuruma ilk kabul sırasında hükümlünün kesinleşmiş mahkeme ilamı, müddetnamesi, kimlik kayıtları ve sağlık raporları infaz bürosu tarafından titizlikle incelenerek elektronik ortama aktarılır. Gözlem ve sınıflandırma merkezlerinde veya idare ve gözlem kurullarında kişinin işlediği suçun niteliği, geçmiş yaşam öyküsü, eğitim durumu ve psikososyal ihtiyaçları çok yönlü değerlendirilir. İyi hal değerlendirmesi, yalnızca disiplin cezası almamayı değil, aynı zamanda kurallara uyumu, çalışma isteğini ve topluma uyum çabasını birlikte kapsar. Cezaevi katibi infaz dosyalarındaki tarih hesaplamalarını, kurul kararlarını, nakil evrakını ve savcılık yazışmalarını hatasız şekilde tutanağa bağlayarak infaz adaletinin düzenli işlemesine katkı sunar.'
+    },
+    {
+      id: 'cte-02',
+      code: 'CTE-02',
+      era: 'CTE (Cezaevi)',
+      category: 'cte',
+      difficulty: 'orta',
+      title: 'Hükümlü Hakları, İyileştirme ve Eğitim Programları',
+      text:
+        'Çağdaş infaz hukukunun temel amacı, özgürlüğünden yoksun bırakılan bireylerin insan onuruna saygılı koşullarda barındırılması ve tahliye sonrasında suçtan uzak bir yaşam sürdürebilmeleri için gerekli donanımı kazanmalarıdır. Hükümlüler kurum güvenliğini ve düzenini bozmamak kaydıyla avukatlarıyla görüşme, yakınlarıyla telefon veya açık görüş yapma, mektup gönderme, kütüphaneden yararlanma ve sağlık hizmetlerine erişme haklarına sahiptir. Kurum bünyesinde açılan okuma yazma kursları, mesleki eğitim atölyeleri, açık öğretim sınav destekleri ve psiko-sosyal rehberlik seminerleri hükümlünün yeniden topluma kazandırılmasını destekler. İnfaz katibi eğitim ve işyurdu faaliyetlerine ilişkin yazışmaları, dilekçe kayıtlarını, ziyaretçi izin listelerini ve kurum içi onay belgelerini zamanında hazırlar. Her resmi belgede açık, sade ve mevzuata uygun ifade kullanılması kurumsal işleyişin temel güvencesidir.'
+    },
+    {
+      id: 'cte-03',
+      code: 'CTE-03',
+      era: 'CTE (Cezaevi)',
+      category: 'cte',
+      difficulty: 'zor',
+      title: 'Denetimli Serbestlik, Koşullu Salıverme ve İnfaz Takibi',
+      text:
+        'Cezasının belirli bir bölümünü ceza infaz kurumunda iyi halli olarak geçiren hükümlülerin toplum içinde takip edilerek yeniden suç işlemelerinin önlenmesi amacıyla koşullu salıverme ve denetimli serbestlik tedbirleri uygulanır. İnfaz süresinin hesaplanmasında mahsup süreleri, yaş koşulları, tekerrür hükümleri ve yasal indirim oranları dikkatle kontrol edilerek kesinleştirilmiş müddetname hazırlanır. Koşullu salıverilmesine kanunda öngörülen süre kalan ve iyi halli olduğu idare ve gözlem kurulu kararıyla tespit edilen hükümlüler, infaz hakiminin onayıyla denetimli serbestlik kapsamında serbest bırakılabilir. Denetimli serbestlik müdürlüğü tarafından hazırlanan bireysel denetim planında kişinin imza yükümlülüğü, kamuya yararlı işte çalışma veya rehabilitasyon programlarına katılım esasları belirlenir. Tüm bu süreçlerde sürelerin tek bir gün dahi şaşmaması için infaz ve cezaevi katiplerinin yüksek dikkat, hız ve dosya hakimiyeti büyük önem taşır.'
     }
   ];
 

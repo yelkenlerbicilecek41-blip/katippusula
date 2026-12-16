@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Zabıt Katibi Baraj ve Hata Oranı Hesaplama Aracı | KatipPusula</title>
+  <meta name="description" content="2026 Adalet Bakanlığı Zabıt, İcra ve CTE Katipliği baraj hesaplama aracı: 90 net kelime, %25 hata oranı sınırı, 21 kelime atlama kuralı ve KPM hız hesaplayıcı." />
+  <meta name="keywords" content="zabıt katibi baraj hesaplama, klavye hata oranı hesaplama, 90 kelime barajı hesaplayıcı, %25 hata sınırı hesaplama 2026, kpm hesaplama" />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="dx2meJjzUptGQ_VwO6K_6lSvUSo-84I4Nifas-cG9dY" />
+  <meta name="google-adsense-account" content="ca-pub-8893441897010358" />
+  <link rel="canonical" href="https://katippusula.vercel.app/baraj-ve-hiz-hesaplama" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="2026 Zabıt Katibi Baraj ve Hız Hesaplama Aracı | KatipPusula" />
+  <meta property="og:description" content="Yazdığınız kelime, yanlış ve atlama sayılarını girerek 2026 yönetmeliğine göre geçip geçmediğinizi anında hesaplayın." />
+  <meta property="og:url" content="https://katippusula.vercel.app/baraj-ve-hiz-hesaplama" />
+  <meta property="og:image" content="https://katippusula.vercel.app/og-image.png" />
+  <link rel="icon" type="image/png" href="logo-icon.png" />
+  <link rel="apple-touch-icon" href="logo-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=20261216c" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "KatipPusula", "item": "https://katippusula.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Baraj ve Hız Hesaplama", "item": "https://katippusula.vercel.app/baraj-ve-hiz-hesaplama" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "100 kelime yazıp 26 hata yaparsam sınavı geçer miyim?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hayır. Net kelime sayınız 74 kalmasının yanında hata oranınız %26 olur ve 2026 yönetmeliğindeki %25 hata sınırını aştığı için başarısız sayılırsınız."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "125 doğru kelime yazıp 22 kelime atlarsam ne olur?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Güncel kurallara göre ayrı ayrı veya peş peşe 22 ve üzeri kelime atlamak metnin anlam bütünlüğünü bozduğundan, 90 barajını geçseniz dahi elenme sebebidir (en fazla 21 kelime atlanabilir)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="/" style="text-decoration:none;color:inherit">
+        <div class="brand-mark"><img src="logo-icon.png" width="34" height="34" alt="KatipPusula Resmi Logosu" style="width:34px;height:34px;object-fit:contain;display:block;" /></div>
+        <div class="brand-text">
+          <strong>KatipPusula</strong>
+          <small>On Parmak · Koç · Düello</small>
+        </div>
+      </a>
+      <nav class="nav-tabs" aria-label="Sayfa Menüsü">
+        <a class="nav-tab" href="/" style="text-decoration:none">Sınav Simülatörü</a>
+        <a class="nav-tab" href="/zabit-katibi-sinav-metinleri" style="text-decoration:none">Sınav Metinleri</a>
+        <a class="nav-tab" href="/3-dakika-klavye-hiz-testi" style="text-decoration:none">3 Dk Hız Testi</a>
+        <a class="nav-tab active" href="/baraj-ve-hiz-hesaplama" style="text-decoration:none">Baraj Hesaplama</a>
+        <a class="nav-tab" href="/f-klavye-vs-q-klavye" style="text-decoration:none">F mi Q mu?</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="seo-guide-section" style="margin-top:24px">
+    <div class="sgs-inner">
+      <div class="sgs-head">
+        <span class="sgs-badge">2026 YÖNETMELİK · ÜCRETSİZ HESAPLAMA ARACI</span>
+        <h1>Zabıt, İcra ve CTE Katipliği 2026 Baraj ve Hata Oranı Hesaplayıcısı</h1>
+        <p class="sgs-lead">
+          Çözdüğün bir denemedeki toplam kelime, yanlış kelime ve atlanan kelime değerlerini aşağıya girerek
+          <strong>90 net barajını</strong>, <strong>≤ %25 hata sınırını</strong> ve <strong>maksimum 21 kelime atlama</strong> kuralını anında kontrol et.
+        </p>
+      </div>
+
+      <section class="calc-box" aria-label="Baraj Hesaplama Aracı">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="bh-sec">Çalışma Süresi (Saniye)</label>
+            <input type="number" id="bh-sec" min="15" max="600" value="180" />
+          </div>
+          <div class="calc-field">
+            <label for="bh-total">Toplam Yazılan Kelime</label>
+            <input type="number" id="bh-total" min="0" max="1000" value="118" />
+          </div>
+          <div class="calc-field">
+            <label for="bh-wrong">Yanlış Kelime Sayısı</label>
+            <input type="number" id="bh-wrong" min="0" max="1000" value="6" />
+          </div>
+          <div class="calc-field">
+            <label for="bh-skip">Atlanan Kelime Sayısı</label>
+            <input type="number" id="bh-skip" min="0" max="500" value="2" />
+          </div>
+        </div>
+
+        <div id="bh-output" class="calc-result calc-verdict-pass">
+          <strong id="bh-verdict" style="font-size:1.05rem;display:block">RESMİ SİMÜLASYON SONUCU: BAŞARILI</strong>
+          <small id="bh-reason" style="color:var(--text-muted)">Tüm 2026 kriterleri sağlandı.</small>
+          <div class="calc-kpis">
+            <div class="calc-kpi"><span>Doğru (Net) Kelime</span><strong class="mono" id="bh-net">112</strong></div>
+            <div class="calc-kpi"><span>3 Dk Tahmini Net</span><strong class="mono" id="bh-proj">112</strong></div>
+            <div class="calc-kpi"><span>Hata Oranı (≤%25)</span><strong class="mono" id="bh-errpct">%5.1</strong></div>
+            <div class="calc-kpi"><span>Atlanan (Maks 21)</span><strong class="mono" id="bh-skip-out">2 / 21</strong></div>
+            <div class="calc-kpi"><span>Rekabet Seviyesi</span><strong class="mono" id="bh-tier">Güçlü</strong></div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn-primary" href="/?tab=practice&kura=1" style="text-decoration:none">Canlı 3 Dakikalık Sınava Geç</a>
+          <a class="btn-secondary" href="/3-dakika-klavye-hiz-testi" style="text-decoration:none">8 Resmi Hata Türünü İncele</a>
+        </div>
+      </section>
+
+      <div id="ad-slot-guide" class="ad-slot-container"></div>
+
+      <div class="page-prose">
+        <section>
+          <h2>2026 Yönetmeliğine Göre Net Kelime ve Hata Oranı Nasıl Hesaplanır?</h2>
+          <p>
+            Adalet Bakanlığı uygulama sınavlarında eski kurallardaki %40 hata toleransı ve 14 kelime atlama sınırı güncellenmiştir.
+            Güncel değerlendirme sisteminde yalnızca yazdığınız doğru kelime sayısına değil, metnin bütünlüğünü koruyup korumadığınıza da bakılır:
+          </p>
+          <ul>
+            <li><strong>1. Doğru (Net) Kelime Şartı:</strong> 180 saniye sonunda yanlışsız ve aynı kelimeyi tekrar etmeden yazılmış en az <strong>90 net kelime</strong> zorunludur.</li>
+            <li><strong>2. Hata Oranı Sınırı (≤ %25):</strong> <code>(Yanlış Kelime / Toplam Yazılan Kelime) × 100</code> formülüyle hesaplanan oran %25,0 sınırını aşmamalıdır. Örneğin 120 kelime yazan bir aday en fazla 30 yanlış yapabilir (90 net); 31 yanlış yaparsa %25,8 hata oranıyla başarısız olur.</li>
+            <li><strong>3. Kelime Atlama Sınırı (Maks 21):</strong> Metinden ayrı ayrı veya peş peşe <strong>22 ve daha fazla kelime</strong> atlanması anlam bütünlüğünün bozulması sayılır ve adayı eler.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Sıralamaya Girmek İçin Kaç Kelime Hedeflemelisiniz?</h2>
+          <ul>
+            <li><strong>90 – 109 Net Kelime:</strong> Asgari barajı geçer; ancak küçük veya yoğun başvurulu adliyelerde mülakat (3 katı kontenjan) sıralamasında riskli bölgededir.</li>
+            <li><strong>110 – 134 Net Kelime:</strong> Çoğu Anadolu adliyesinde mülakat sıralaması için güvenli başlangıç bandıdır.</li>
+            <li><strong>135 – 159 Net Kelime:</strong> Büyük şehir komisyonlarında dahi güçlü rekabet avantajı sağlar.</li>
+            <li><strong>160+ Net Kelime:</strong> Derece adayı seviyesidir; nihai başarıda KPSS puanıyla birleştiğinde çok yüksek şans oluşturur.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="sgs-faq">
+        <h2>Sıkça Sorulan Sorular</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>100 kelime yazıp 26 hata yaparsam sınavı geçer miyim?</summary>
+            <p>Hayır. Net kelime sayınız 74 kalmasının yanında hata oranınız %26 olur ve 2026 yönetmeliğindeki %25 hata sınırını aştığı için başarısız sayılırsınız.</p>
+          </details>
+          <details>
+            <summary>125 doğru kelime yazıp 22 kelime atlarsam ne olur?</summary>
+            <p>Güncel kurallara göre ayrı ayrı veya peş peşe 22 ve üzeri kelime atlamak metnin anlam bütünlüğünü bozduğundan, 90 barajını geçseniz dahi elenme sebebidir (en fazla 21 kelime atlanabilir).</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer no-print">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-row"><img class="footer-logo" src="logo-icon.png" width="36" height="36" alt="KatipPusula Logosu" style="width:36px;height:36px;object-fit:contain;display:block;" /><div><strong>KatipPusula</strong>
+        <span>2026 Zabıt, İcra ve CTE Katipliği Çalışma, Kişisel Koç ve Online Düello Platformu</span></div></div>
+      </div>
+      <nav class="footer-links" aria-label="Alt Menü">
+        <a href="/">Ana Uygulama</a>
+        <a href="/zabit-katibi-sinav-metinleri">Sınav Metinleri</a>
+        <a href="/3-dakika-klavye-hiz-testi">3 Dk Hız Testi</a>
+        <a href="/f-klavye-vs-q-klavye">F mi Q mu?</a>
+        <a href="/hakkimizda">Hakkımızda</a>
+        <a href="/gizlilik-politikasi">Gizlilik &amp; KVKK</a>
+        <a href="/kullanim-kosullari">Kullanım Koşulları</a>
+        <a href="/iletisim">İletişim</a>
+      </nav>
+    </div>
+    <p class="footer-legal-disclaimer"><strong>Yasal Uyarı &amp; Sorumluluk Reddi:</strong> KatipPusula bağımsız, ücretsiz bir çalışma simülasyonudur; T.C. Adalet Bakanlığı, PGM veya BİGM ile resmi bir bağı yoktur ve resmi sınav sonucu yerine geçmez.</p>
+  </footer>
+  <script>
+    (function () {
+      var secEl = document.getElementById('bh-sec');
+      var totalEl = document.getElementById('bh-total');
+      var wrongEl = document.getElementById('bh-wrong');
+      var skipEl = document.getElementById('bh-skip');
+      var outBox = document.getElementById('bh-output');
+      var verdictEl = document.getElementById('bh-verdict');
+      var reasonEl = document.getElementById('bh-reason');
+      var netEl = document.getElementById('bh-net');
+      var projEl = document.getElementById('bh-proj');
+      var errEl = document.getElementById('bh-errpct');
+      var skipOutEl = document.getElementById('bh-skip-out');
+      var tierEl = document.getElementById('bh-tier');
+
+      function recalc() {
+        var sec = Math.max(15, parseInt(secEl.value, 10) || 180);
+        var total = Math.max(0, parseInt(totalEl.value, 10) || 0);
+        var wrong = Math.min(total, Math.max(0, parseInt(wrongEl.value, 10) || 0));
+        var skip = Math.max(0, parseInt(skipEl.value, 10) || 0);
+
+        var net = Math.max(0, total - wrong);
+        var proj3m = Math.round((net / sec) * 180);
+        var errPct = total > 0 ? Math.round((wrong / total) * 1000) / 10 : 0;
+
+        var okBaraj = (sec === 180 ? net : proj3m) >= 90;
+        var okErr = errPct <= 25;
+        var okSkip = skip <= 21;
+        var passed = okBaraj && okErr && okSkip;
+
+        var fails = [];
+        if (!okBaraj) fails.push(sec === 180 ? '90 net barajı altı (' + net + '/90)' : '3 dk tahmini 90 barajı altı (' + proj3m + ')');
+        if (!okErr) fails.push('Hata oranı %25 sınırını aştı (%' + errPct + ')');
+        if (!okSkip) fails.push('22+ kelime atlandı (' + skip + ' kelime)');
+
+        outBox.classList.toggle('calc-verdict-pass', passed);
+        outBox.classList.toggle('calc-verdict-fail', !passed);
+        verdictEl.textContent = passed ? 'RESMİ SİMÜLASYON SONUCU: BAŞARILI' : 'RESMİ SİMÜLASYON SONUCU: BAŞARISIZ';
+        reasonEl.textContent = passed ? '90 barajı, %25 hata ve 21 atlama kriterlerinin tamamı sağlandı.' : 'Elenme nedeni: ' + fails.join(' · ');
+
+        netEl.textContent = String(net);
+        projEl.textContent = String(proj3m);
+        errEl.textContent = '%' + errPct.toFixed(1).replace('.0', '');
+        skipOutEl.textContent = skip + ' / 21';
+
+        var ref = sec === 180 ? net : proj3m;
+        if (!passed) tierEl.textContent = 'Baraj Altı';
+        else if (ref >= 160) tierEl.textContent = 'Derece Adayı';
+        else if (ref >= 135) tierEl.textContent = 'Büyük İl Güçlü';
+        else if (ref >= 110) tierEl.textContent = 'Güvenli Bölge';
+        else tierEl.textContent = 'Riskli (90–109)';
+      }
+
+      [secEl, totalEl, wrongEl, skipEl].forEach(function (el) {
+        if (el) el.addEventListener('input', recalc);
+      });
+      recalc();
+    })();
+  </script>
+  <script defer src="js/ads.js?v=20261216c"></script>
+  <script>document.addEventListener('DOMContentLoaded', function () { if (window.KA && KA.ads) KA.ads.init(); });</script>
+</body>
+</html>
