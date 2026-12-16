@@ -67,7 +67,7 @@
 
       // Same-origin cross-tab channel (instantaneous even offline)
       try {
-        this.bc = new BroadcastChannel('katip_arena_realtime_v1');
+        this.bc = new BroadcastChannel('katip_pusula_realtime_v1');
         this.bc.onmessage = (ev) => {
           if (ev.data && ev.data.topic && ev.data.payload) {
             this._dispatch(ev.data.topic, ev.data.payload);

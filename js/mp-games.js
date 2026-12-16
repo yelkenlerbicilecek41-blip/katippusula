@@ -222,7 +222,7 @@
 
   function publishRoom(payload) {
     if (!state.roomCode) return;
-    KA.multiplayer.transport.publish(`katiparena/v1/mpgame/${state.roomCode}`, Object.assign({
+    KA.multiplayer.transport.publish(`katippusula/v1/mpgame/${state.roomCode}`, Object.assign({
       senderId: myId(),
       ts: Date.now()
     }, payload));
@@ -270,7 +270,7 @@
     state.gameType = gameType;
     const meta = GAME_META[gameType];
     const me = myProfile();
-    const qTopic = `katiparena/v1/mpquick/${gameType}`;
+    const qTopic = `katippusula/v1/mpquick/${gameType}`;
     let matched = false;
     let elapsed = 0;
 
@@ -339,7 +339,7 @@
     const me = myPlayerEntry('blue');
     state.players.set(me.id, me);
 
-    const topic = `katiparena/v1/mpgame/${roomCode}`;
+    const topic = `katippusula/v1/mpgame/${roomCode}`;
     state.unsubRoom = KA.multiplayer.transport.subscribe(topic, (msg) => {
       if (!msg || msg.senderId === myId()) return;
       handleRoomMessage(msg, autoStartOnGuest);

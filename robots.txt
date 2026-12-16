@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://katip-arena.vercel.app/sitemap.xml
+Sitemap: https://katippusula.vercel.app/sitemap.xml

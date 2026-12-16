@@ -292,7 +292,7 @@
     state.view = 'searching';
     state.seekElapsed = 0;
 
-    const qTopic = `katiparena/v1/quickmatch/${state.config.mode}_${state.config.imlali ? '1' : '0'}`;
+    const qTopic = `katippusula/v1/quickmatch/${state.config.mode}_${state.config.imlali ? '1' : '0'}`;
     const me = KA.storage.getProfile();
     let matched = false;
 
@@ -389,7 +389,7 @@
     const me = myPlayerObj();
     state.players.set(me.id, me);
 
-    const topic = `katiparena/v1/room/${roomCode}`;
+    const topic = `katippusula/v1/room/${roomCode}`;
 
     state.unsubRoom = KA.multiplayer.transport.subscribe(topic, (msg) => {
       if (!msg || msg.senderId === myId()) return;
@@ -421,7 +421,7 @@
 
   function publishRoom(payload) {
     if (!state.roomCode) return;
-    KA.multiplayer.transport.publish(`katiparena/v1/room/${state.roomCode}`, Object.assign({
+    KA.multiplayer.transport.publish(`katippusula/v1/room/${state.roomCode}`, Object.assign({
       senderId: myId(),
       ts: Date.now()
     }, payload));

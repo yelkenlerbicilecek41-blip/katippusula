@@ -583,10 +583,10 @@
 
   const LEGAL_DOCS = {
     hakkimizda: {
-      title: '⚖️ Hakkımızda — Katip Arena',
+      title: '⚖️ Hakkımızda — KatipPusula',
       html: `
-        <p><strong>Katip Arena</strong>, Adalet Bakanlığı Zabıt Katipliği uygulamalı klavye sınavına hazırlanan adaylar için geliştirilmiş tamamen ücretsiz, reklamsız yazım deneyimi odaklı bir çalışma, kişisel koçluk ve online düello platformudur.</p>
-        <h3>Neden Katip Arena?</h3>
+        <p><strong>KatipPusula</strong>, Adalet Bakanlığı Zabıt Katipliği uygulamalı klavye sınavına hazırlanan adaylar için geliştirilmiş tamamen ücretsiz, reklamsız yazım deneyimi odaklı bir çalışma, kişisel koçluk ve online düello platformudur.</p>
+        <h3>Neden KatipPusula?</h3>
         <ul>
           <li><strong>2026 Yönetmeliğine Tam Uyum:</strong> 3 dakika 90 net kelime barajı, %25 hata oranı sınırı ve maksimum 21 kelime atlama kuralıyla gerçek sınav deneyimi sunar.</li>
           <li><strong>BİGM Onparmak İki Kutulu Ekran:</strong> Kopyala/yapıştır korumalı, noktalama ve rakamsız imlasız mod, Kura Provası ve yazdırılabilir Resmi Sonuç Tutanağı içerir.</li>
@@ -598,7 +598,7 @@
       title: '🔒 Gizlilik Politikası & KVKK Aydınlatma Metni',
       html: `
         <p><em>Son güncelleme: 16 Aralık 2026</em></p>
-        <p>Katip Arena olarak ziyaretçilerimizin gizliliğine önem veriyoruz. Platformumuz üyelik veya kişisel kimlik bilgisi talep etmeden çalışır.</p>
+        <p>KatipPusula olarak ziyaretçilerimizin gizliliğine önem veriyoruz. Platformumuz üyelik veya kişisel kimlik bilgisi talep etmeden çalışır.</p>
         <h3>1. Yerel Depolama (LocalStorage)</h3>
         <p>Yazım hızınız (KPM), hata oranınız, çalıştığınız metin geçmişi, klavye tercihiniz ve ses ayarlarınız yalnızca kendi tarayıcınızın yerel belleğinde (<code>localStorage</code>) saklanır; sunucularımıza kişisel veri aktarılmaz.</p>
         <h3>2. Google AdSense ve Üçüncü Taraf Çerezleri</h3>
@@ -611,7 +611,7 @@
     kosullar: {
       title: '📜 Kullanım Koşulları & Sorumluluk Reddi',
       html: `
-        <p>Katip Arena, Adalet Bakanlığı tarafından yapılan resmi sınavların yerine geçmeyen bağımsız bir eğitim ve hazırlık simülatörüdür.</p>
+        <p>KatipPusula, Adalet Bakanlığı tarafından yapılan resmi sınavların yerine geçmeyen bağımsız bir eğitim ve hazırlık simülatörüdür.</p>
         <ul>
           <li>Resmi sınav kuralları, barajlar ve başvuru şartları için her zaman T.C. Adalet Bakanlığı Personel Genel Müdürlüğü (PGM) ve ilgili komisyonların güncel duyuruları esas alınmalıdır.</li>
           <li>Platformdaki tüm özgün alıştırma metinleri, analiz araçları ve oyun modları eğitim amaçlıdır.</li>
@@ -624,7 +624,7 @@
       html: `
         <p>Öneri, hata bildirimi, metin talebi veya iş birliği için bize aşağıdaki kanallardan ulaşabilirsiniz:</p>
         <ul>
-          <li><strong>E-posta:</strong> <code>iletisim@katiparena.com</code></li>
+          <li><strong>E-posta:</strong> <code>iletisim@katippusula.com</code></li>
           <li><strong>Konu Başlıkları:</strong> Metin Arşivi Önerisi, Teknik Geri Bildirim, Reklam &amp; Sponsorluk</li>
         </ul>
         <p class="muted-note">Not: Bu alan canlı alan adınıza göre güncellenebilir. Kendi e-posta adresinizi <code>js/app.js</code> içindeki <code>LEGAL_DOCS.iletisim</code> bölümünden düzenleyebilirsiniz.</p>

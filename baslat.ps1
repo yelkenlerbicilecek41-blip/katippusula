@@ -23,7 +23,7 @@ $Listener = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Lo
 $Listener.Start()
 
 Write-Host "==============================================" -ForegroundColor Yellow
-Write-Host "  Katip Arena hazir: $Url" -ForegroundColor Green
+Write-Host "  KatipPusula hazir: $Url" -ForegroundColor Green
 Write-Host "  Kapatmak icin Ctrl+C tuslarina basin." -ForegroundColor Gray
 Write-Host "==============================================" -ForegroundColor Yellow
 

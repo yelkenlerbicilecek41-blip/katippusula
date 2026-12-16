@@ -1740,10 +1740,10 @@
       shareBtn.addEventListener('click', () => {
         const shareUrl = window.location.origin && window.location.origin.startsWith('http')
           ? window.location.origin
-          : 'Katip Arena';
-        const msg = `⚖️ Katip Arena 2026 Sınav Simülasyonunda ${ev.correctWords} net kelime (%${ev.accuracy} doğruluk, ${r.wpm} KPM) yazdım! Sen kaç yaparsın? 👉 ${shareUrl}`;
+          : 'KatipPusula';
+        const msg = `⚖️ KatipPusula 2026 Sınav Simülasyonunda ${ev.correctWords} net kelime (%${ev.accuracy} doğruluk, ${r.wpm} KPM) yazdım! Sen kaç yaparsın? 👉 ${shareUrl}`;
         if (navigator.share) {
-          navigator.share({ title: 'Katip Arena Sınav Sonucum', text: msg, url: shareUrl }).catch(() => {});
+          navigator.share({ title: 'KatipPusula Sınav Sonucum', text: msg, url: shareUrl }).catch(() => {});
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(msg).then(() => {
             KA.app.showToast('📤', 'Sonuç Kopyalandı!', 'WhatsApp veya Telegram grubuna yapıştırıp arkadaşlarına meydan okuyabilirsin.');
