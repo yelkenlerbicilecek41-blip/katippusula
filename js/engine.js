@@ -9,6 +9,14 @@
     customText: '',
     currentTextObj: null,
     sourceWords: [],
+    sourceNorm: [],
+    sourceSpans: [],
+    lastEstIdx: 0,
+    lastTrackedCommitted: 0,
+    lastTrackedCur: -1,
+    lastTrackedStyle: '',
+    lastOkLive: 0,
+    lastErrLive: 0,
     fontSizeRem: 1.24,
 
     running: false,
@@ -1239,16 +1247,28 @@
 
   function renderSourceParagraph() {
     const frag = document.createDocumentFragment();
+    const spans = new Array(state.sourceWords.length);
+    const normArr = new Array(state.sourceWords.length);
     state.sourceWords.forEach((word, idx) => {
       const sp = document.createElement('span');
       sp.className = 'es-w';
       sp.dataset.i = String(idx);
       sp.textContent = word;
+      spans[idx] = sp;
+      normArr[idx] = normWord(word, state.imlali);
       frag.appendChild(sp);
       if (idx < state.sourceWords.length - 1) {
         frag.appendChild(document.createTextNode(' '));
       }
     });
+    state.sourceSpans = spans;
+    state.sourceNorm = normArr;
+    state.lastEstIdx = 0;
+    state.lastTrackedCommitted = 0;
+    state.lastTrackedCur = -1;
+    state.lastTrackedStyle = '';
+    state.lastOkLive = 0;
+    state.lastErrLive = 0;
     state.dom.sourceBox.innerHTML = '';
     state.dom.sourceBox.appendChild(frag);
   }
@@ -1322,40 +1342,103 @@
     }
   }
 
+  function estimateSourceIndex(typedWords, endsSpace) {
+    const total = state.sourceNorm.length;
+    if (total === 0 || typedWords.length === 0) {
+      state.lastEstIdx = 0;
+      return 0;
+    }
+    const baseIdx = Math.min(total - 1, endsSpace ? typedWords.length : Math.max(0, typedWords.length - 1));
+    const anchorToken = endsSpace ? typedWords[typedWords.length - 1] : (typedWords.length >= 2 ? typedWords[typedWords.length - 2] : '');
+    if (!anchorToken || anchorToken.length < 3) {
+      state.lastEstIdx = baseIdx;
+      return baseIdx;
+    }
+    const normAnchor = normWord(anchorToken, state.imlali);
+    const center = Math.max(baseIdx, state.lastEstIdx);
+    const lo = Math.max(0, center - 3);
+    const hi = Math.min(total - 1, center + 8);
+    // Prefer closest match to lastEstIdx to handle skipped/repeated words accurately
+    let bestIdx = baseIdx;
+    let bestDist = Infinity;
+    for (let k = lo; k <= hi; k++) {
+      if (state.sourceNorm[k] === normAnchor) {
+        const target = Math.min(total - 1, k + (endsSpace ? 1 : 2));
+        const d = Math.abs(target - center);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = target;
+        }
+      }
+    }
+    state.lastEstIdx = bestIdx;
+    return bestIdx;
+  }
+
   function updateLiveCountsAndTrack() {
     if (!state.dom.textarea) return;
     const raw = state.dom.textarea.value;
     const trimmed = raw.trim();
     const typedWords = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
     const endsSpace = /\s$/.test(raw);
-    const estIdx = Math.min(state.sourceWords.length - 1, endsSpace ? typedWords.length : Math.max(0, typedWords.length - 1));
+    const estIdx = state.examStyle === 'strict'
+      ? estimateSourceIndex(typedWords, endsSpace)
+      : Math.min(state.sourceWords.length - 1, endsSpace ? typedWords.length : Math.max(0, typedWords.length - 1));
 
     state.dom.typedCount.textContent = String(typedWords.length);
 
-    // Update top box tracking highlight ONLY in Assisted mode
-    const spans = state.dom.sourceBox.querySelectorAll('.es-w');
+    const spans = state.sourceSpans;
     if (state.examStyle === 'assisted') {
-      let okLive = 0;
-      let errLive = 0;
       const committed = endsSpace ? typedWords.length : Math.max(0, typedWords.length - 1);
-      for (let i = 0; i < spans.length; i++) {
-        const sp = spans[i];
-        sp.classList.remove('es-cur', 'es-ok', 'es-err');
-        if (i < committed) {
-          const match = normWord(typedWords[i], state.imlali) === normWord(state.sourceWords[i], state.imlali);
-          sp.classList.add(match ? 'es-ok' : 'es-err');
-          if (match) okLive++;
-          else errLive++;
-        } else if (i === estIdx) {
-          sp.classList.add('es-cur');
-        }
-      }
-      state.dom.correct.textContent = String(okLive);
-      state.dom.wrong.textContent = String(errLive);
-      const elapsed = Math.max(0.5, state.elapsedSec);
-      state.dom.wpm.textContent = state.running ? String(Math.round((okLive / elapsed) * 60)) : '0';
+      const canIncremental = (
+        state.lastTrackedStyle === 'assisted' &&
+        committed >= state.lastTrackedCommitted &&
+        committed - state.lastTrackedCommitted <= 2
+      );
 
-      // Smoothly keep tracked word comfortably visible in top box
+      if (canIncremental) {
+        for (let i = state.lastTrackedCommitted; i < committed && i < spans.length; i++) {
+          const sp = spans[i];
+          sp.classList.remove('es-cur', 'es-ok', 'es-err');
+          const match = normWord(typedWords[i], state.imlali) === state.sourceNorm[i];
+          sp.classList.add(match ? 'es-ok' : 'es-err');
+          if (match) state.lastOkLive++;
+          else state.lastErrLive++;
+        }
+        if (state.lastTrackedCur >= committed && state.lastTrackedCur < spans.length) {
+          spans[state.lastTrackedCur].classList.remove('es-cur');
+        }
+        if (estIdx >= committed && estIdx < spans.length) {
+          spans[estIdx].classList.add('es-cur');
+        }
+      } else {
+        let okLive = 0;
+        let errLive = 0;
+        for (let i = 0; i < spans.length; i++) {
+          const sp = spans[i];
+          sp.classList.remove('es-cur', 'es-ok', 'es-err');
+          if (i < committed) {
+            const match = normWord(typedWords[i], state.imlali) === state.sourceNorm[i];
+            sp.classList.add(match ? 'es-ok' : 'es-err');
+            if (match) okLive++;
+            else errLive++;
+          } else if (i === estIdx) {
+            sp.classList.add('es-cur');
+          }
+        }
+        state.lastOkLive = okLive;
+        state.lastErrLive = errLive;
+      }
+
+      state.lastTrackedStyle = 'assisted';
+      state.lastTrackedCommitted = committed;
+      state.lastTrackedCur = estIdx;
+
+      state.dom.correct.textContent = String(state.lastOkLive);
+      state.dom.wrong.textContent = String(state.lastErrLive);
+      const elapsed = Math.max(0.5, state.elapsedSec);
+      state.dom.wpm.textContent = state.running ? String(Math.round((state.lastOkLive / elapsed) * 60)) : '0';
+
       if (typedWords.length === 0) {
         state.dom.sourceBox.scrollTop = 0;
       } else {
@@ -1368,8 +1451,14 @@
         }
       }
     } else {
-      // Pure Real Exam Mode: clear any highlight classes, keep top at 0 until user reaches lower lines
-      spans.forEach(sp => sp.classList.remove('es-cur', 'es-ok', 'es-err'));
+      // Pure Real Exam Mode: clear highlight classes ONLY once on style switch
+      if (state.lastTrackedStyle !== 'strict') {
+        for (let i = 0; i < spans.length; i++) {
+          spans[i].classList.remove('es-cur', 'es-ok', 'es-err');
+        }
+        state.lastTrackedStyle = 'strict';
+        state.lastTrackedCur = -1;
+      }
       if (typedWords.length === 0) {
         state.dom.sourceBox.scrollTop = 0;
       } else {
@@ -1384,7 +1473,7 @@
 
     // Auto-finish if durationSec === 0 (until end) and user reached the end accurately
     if (state.durationSec === 0 && state.running && typedWords.length >= state.sourceWords.length) {
-      const lastSrc = normWord(state.sourceWords[state.sourceWords.length - 1], state.imlali);
+      const lastSrc = state.sourceNorm[state.sourceNorm.length - 1];
       const lastTyp = normWord(typedWords[typedWords.length - 1], state.imlali);
       if (lastTyp === lastSrc) {
         finishRun(false);

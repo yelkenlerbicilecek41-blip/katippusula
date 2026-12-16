@@ -40,6 +40,10 @@
     const bar = document.getElementById('ka-cookie-banner');
     if (bar) bar.classList.add('hidden');
     if (isConfigured()) {
+      if (val === 'essential') {
+        window.adsbygoogle = window.adsbygoogle || [];
+        window.adsbygoogle.requestNonPersonalizedAds = 1;
+      }
       ensureAdSenseScript();
       hydrateAllSlots();
     }
@@ -88,7 +92,7 @@
   }
 
   function hydrateElement(container) {
-    if (!container || !isConfigured()) return;
+    if (!container || !isConfigured() || !getConsent()) return;
     ensureAdSenseScript();
     container.querySelectorAll('ins.adsbygoogle').forEach((ins) => {
       if (ins.dataset.kaPushed === '1') return;
@@ -153,13 +157,22 @@
     bar.querySelector('#kcb-accept').addEventListener('click', () => setConsent('all'));
     bar.querySelector('#kcb-essential').addEventListener('click', () => setConsent('essential'));
     bar.querySelector('[data-legal-open]').addEventListener('click', (e) => {
-      e.preventDefault();
-      if (KA.app && KA.app.openLegalModal) KA.app.openLegalModal('gizlilik');
+      if (KA.app && KA.app.openLegalModal) {
+        e.preventDefault();
+        KA.app.openLegalModal('gizlilik');
+      } else {
+        window.location.href = '/#gizlilik';
+      }
     });
   }
 
   function init() {
-    if (isConfigured()) {
+    const consent = getConsent();
+    if (isConfigured() && consent) {
+      if (consent === 'essential') {
+        window.adsbygoogle = window.adsbygoogle || [];
+        window.adsbygoogle.requestNonPersonalizedAds = 1;
+      }
       ensureAdSenseScript();
     }
     const guideSlot = document.getElementById('ad-slot-guide');
