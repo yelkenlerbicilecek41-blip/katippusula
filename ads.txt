@@ -1,0 +1,4 @@
+# Google AdSense Publisher Dogrulama Dosyasi
+# AdSense hesabiniz onaylandiginda asagidaki satirdaki ca-pub-XXXXXXXXXXXXXXXX kismini
+# kendi Publisher ID'niz ile degistirin ve basindaki # isaretini kaldirin:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

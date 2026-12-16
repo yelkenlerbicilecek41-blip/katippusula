@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0e14"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1020" cy="140" r="240" fill="#f59e0b" opacity="0.08"/>
+  <circle cx="180" cy="520" r="210" fill="#38bdf8" opacity="0.06"/>
+  <rect x="80" y="76" width="84" height="84" rx="22" fill="url(#gold)"/>
+  <text x="122" y="132" text-anchor="middle" font-size="44" font-family="Segoe UI Emoji, sans-serif">⚖️</text>
+  <text x="190" y="114" fill="#f8fafc" font-size="42" font-weight="800" font-family="system-ui, sans-serif">Katip Arena</text>
+  <text x="190" y="150" fill="#fbbf24" font-size="22" font-weight="700" font-family="system-ui, sans-serif">2026 ZABIT KATİPLİĞİ SINAV SİMÜLATÖRÜ</text>
+  <text x="80" y="275" fill="#f8fafc" font-size="56" font-weight="800" font-family="system-ui, sans-serif">3 Dakikada 90+ Net Kelime</text>
+  <text x="80" y="340" fill="#94a3b8" font-size="30" font-weight="500" font-family="system-ui, sans-serif">BİGM Onparmak Ekranı · Kişisel Koç · F/Q Dersler · Online Düello</text>
+  <rect x="80" y="410" width="290" height="64" rx="14" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="225" y="451" text-anchor="middle" fill="#fbbf24" font-size="23" font-weight="700" font-family="system-ui, sans-serif">🎯 90 Doğru Barajı</text>
+  <rect x="395" y="410" width="270" height="64" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="530" y="451" text-anchor="middle" fill="#7dd3fc" font-size="23" font-weight="700" font-family="system-ui, sans-serif">⚖️ ≤ %25 Hata Sınırı</text>
+  <rect x="690" y="410" width="290" height="64" rx="14" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="835" y="451" text-anchor="middle" fill="#6ee7b7" font-size="23" font-weight="700" font-family="system-ui, sans-serif">🏛️ Ücretsiz &amp; Kayıtsız</text>
+</svg>

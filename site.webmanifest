@@ -1,0 +1,17 @@
+{
+  "name": "Katip Arena — Zabıt Katipliği Sınav Simülatörü",
+  "short_name": "Katip Arena",
+  "description": "2026 Adalet Bakanlığı Zabıt Katipliği 3 dakika sınav simülasyonu, F & Q on parmak dersleri, kişisel koç ve online düellolar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0e14",
+  "theme_color": "#f59e0b",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "og-image.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
