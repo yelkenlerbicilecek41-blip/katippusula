@@ -116,18 +116,30 @@
 
     const bar = document.createElement('div');
     bar.id = 'ka-cookie-banner';
-    bar.className = 'ka-cookie-banner no-print';
+    bar.className = 'ka-cookie-modal no-print';
     bar.setAttribute('role', 'dialog');
-    bar.setAttribute('aria-label', 'Çerez ve KVKK Tercihleri');
+    bar.setAttribute('aria-modal', 'true');
+    bar.setAttribute('aria-label', 'Çerez ve Gizlilik Tercihi Zorunludur');
     bar.innerHTML = `
-      <div class="kcb-inner">
-        <div class="kcb-text">
-          <strong>🍪 Çerezler:</strong>
-          <span>İstatistikleriniz yerel saklanır; reklamlar için Google AdSense çerezleri kullanılır. <a href="#gizlilik" data-legal-open="gizlilik">Gizlilik Politikası</a></span>
+      <div class="kcm-backdrop"></div>
+      <div class="kcm-card">
+        <div class="kcm-badge">KVKK VE ÇEREZ TERCİHİ</div>
+        <h3>Devam Etmeden Önce Çerez Tercihinizi Seçin</h3>
+        <p>
+          <strong>KatipPusula</strong>, klavye hızı ve çalışma istatistiklerinizi yalnızca kendi tarayıcınızda saklar;
+          ücretsiz hizmeti sürdürebilmek için ise <strong>Google AdSense</strong> reklam çerezlerinden yararlanır.
+          Devam etmek için aşağıdaki seçeneklerden birini onaylamanız gerekir.
+        </p>
+        <div class="kcm-details">
+          <div><strong>Zorunlu Yerel Depolama:</strong> Çalışma geçmişi, F/Q klavye seçimi ve ses ayarları (Her zaman aktif).</div>
+          <div><strong>Reklam &amp; Analiz Çerezleri:</strong> Google AdSense tarafından gösterilen reklamların sunulması ve ölçümü.</div>
         </div>
-        <div class="kcb-actions">
-          <button class="btn-ghost btn-xs" id="kcb-essential">Yalnızca Gerekli</button>
-          <button class="btn-primary btn-xs" id="kcb-accept">Kabul Et</button>
+        <div class="kcm-actions">
+          <button class="btn-secondary" id="kcb-essential">Yalnızca Gerekli</button>
+          <button class="btn-primary" id="kcb-accept">Tümünü Kabul Et ve Devam Et</button>
+        </div>
+        <div class="kcm-foot">
+          <a href="#gizlilik" data-legal-open="gizlilik">Gizlilik Politikası ve KVKK Aydınlatma Metni</a>
         </div>
       </div>
     `;
