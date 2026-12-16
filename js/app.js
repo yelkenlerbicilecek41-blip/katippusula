@@ -50,6 +50,29 @@
     // Initialize AdSense & Legal Modal
     if (KA.ads) KA.ads.init();
     bindLegalAndFooter();
+
+    // Support SEO landing-page deep links (?tab=lessons, ?pgm=PGM-05, ?kura=1)
+    handleQueryParams();
+  }
+
+  function handleQueryParams() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get('tab');
+      if (tab && ['practice', 'coach', 'lessons', 'duel', 'games', 'profile'].includes(tab)) {
+        switchTab(tab);
+      }
+      const pgmCode = params.get('pgm');
+      if (pgmCode && KA.archive && KA.practice && KA.practice.loadArchiveText) {
+        const all = KA.archive.getAllArchiveTexts();
+        const found = all.find(t => (t.code || '').toUpperCase() === pgmCode.toUpperCase());
+        if (found) KA.practice.loadArchiveText(found, 180, false);
+      }
+      if (params.get('kura') === '1') {
+        const kuraBtn = document.getElementById('ec-kura-btn');
+        if (kuraBtn) setTimeout(() => kuraBtn.click(), 120);
+      }
+    } catch (_) {}
   }
 
   function applyTheme(theme) {

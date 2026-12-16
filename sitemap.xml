@@ -7,21 +7,27 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://katip-arena.vercel.app/#rehber</loc>
+    <loc>https://katip-arena.vercel.app/3-dakika-klavye-hiz-testi</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://katip-arena.vercel.app/#hakkimizda</loc>
+    <loc>https://katip-arena.vercel.app/zabit-katibi-sinav-metinleri</loc>
     <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://katip-arena.vercel.app/#gizlilik</loc>
+    <loc>https://katip-arena.vercel.app/f-klavye-on-parmak-dersleri</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://katip-arena.vercel.app/online-klavye-duellosu</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>
