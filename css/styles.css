@@ -3554,7 +3554,7 @@ kbd {
   border-radius: 2px;
   background: currentColor;
 }
-.hall-pill-btn.active .eq-bars { display: inline-flex; opacity: 0.75; }
+.hall-pill-btn.active .eq-bars { display: none; }
 .hall-pill-btn.playing .eq-bars { display: inline-flex; opacity: 1; }
 .hall-pill-btn.playing .eq-bars i:nth-child(1) { animation: eqBounce 0.55s ease-in-out infinite alternate; }
 .hall-pill-btn.playing .eq-bars i:nth-child(2) { animation: eqBounce 0.42s 0.14s ease-in-out infinite alternate; }
