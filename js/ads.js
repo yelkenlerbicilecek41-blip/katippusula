@@ -10,11 +10,11 @@
   // =====================================================================
   const ADSENSE_CONFIG = {
     clientId: 'ca-pub-8893441897010358',
-    showPreviewSlots: false, // Canlı yayında AdSense Otomatik Reklamlar (Auto Ads) aktif
+    showPreviewSlots: false, // Canlı yayında gerçek AdSense birimleri + Otomatik Reklamlar aktif
     slots: {
-      practiceBottom: '', // İsteğe bağlı manuel birim Slot ID
-      postExamResult: '',
-      guideInFeed: ''
+      practiceBottom: '4827331860', // katip-hizli-calis-alti
+      postExamResult: '4664514488', // katip-sonuc-tutanagi
+      guideInFeed: '2201168525'     // katip-rehber-ici
     }
   };
 
