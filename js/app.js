@@ -51,16 +51,34 @@
     if (KA.ads) KA.ads.init();
     bindLegalAndFooter();
 
-    // Support SEO landing-page deep links (?tab=lessons, ?pgm=PGM-05, ?kura=1)
+    // Support SEO landing-page deep links (?tab=lessons, ?layout=Q, ?dur=60, ?pgm=PGM-05, ?import=session, ?kura=1)
     handleQueryParams();
   }
 
   function handleQueryParams() {
     try {
       const params = new URLSearchParams(window.location.search);
+      const layout = (params.get('layout') || '').toUpperCase();
+      if (layout === 'F' || layout === 'Q') {
+        KA.storage.updateSettings({ preferredLayout: layout });
+      }
       const tab = params.get('tab');
       if (tab && ['practice', 'coach', 'lessons', 'duel', 'games', 'profile'].includes(tab)) {
         switchTab(tab);
+      }
+      const dur = params.get('dur');
+      if (dur && ['60', '180', '300'].includes(dur)) {
+        const durBtn = document.querySelector(`.pill-group[data-group="duration"] .pill-btn[data-val="${dur}"]`);
+        if (durBtn) durBtn.click();
+      }
+      if (params.get('import') === 'session') {
+        const pending = sessionStorage.getItem('ka_pending_custom_text');
+        if (pending && pending.trim().length >= 15) {
+          sessionStorage.removeItem('ka_pending_custom_text');
+          if (KA.practice && KA.practice.loadSpecificText) {
+            KA.practice.loadSpecificText('İmlasız Çevrilen Sınav Metni', pending.trim(), 180, false);
+          }
+        }
       }
       const pgmCode = params.get('pgm');
       if (pgmCode && KA.archive && KA.practice && KA.practice.loadArchiveText) {

@@ -1,5 +1,19 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "snappy-gold-7csfmvu.tmp.now"
+        }
+      ],
+      "destination": "https://katippusula.vercel.app/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -10,9 +24,21 @@
       ]
     },
     {
-      "source": "/(ads\\.txt|robots\\.txt|sitemap\\.xml)",
+      "source": "/(ads\\.txt|robots\\.txt|sitemap\\.xml|a7e4f9c28b1d4e6093a5c8f1b2d7e4a9\\.txt)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/(logo-icon|og-image|logo)\\.png",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/site\\.webmanifest",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
       ]
     },
     {
