@@ -2,24 +2,55 @@
   window.KA = window.KA || {};
 
   // =====================================================================
-  // GOOGLE ADSENSE YAPILANDIRMASI
-  // Canlıya aldıktan sonra Google AdSense hesabınızdan aldığınız:
-  // 1) Publisher ID'nizi (ca-pub-XXXXXXXXXXXXXXXX) aşağıya yazın.
-  // 2) Reklam birimi Slot ID'lerini (10 haneli) ilgili alanlara girin.
-  // 3) Kök dizindeki ads.txt dosyasını da aynı Publisher ID ile güncelleyin.
+  // GOOGLE ADSENSE YAPILANDIRMASI (ÇOKLU FORMAT & DENGELİ YERLEŞİM)
+  // Tüm birimler mevcut onaylı Publisher ID ve Slot ID'ler ile çalışır.
+  // İleride AdSense panelinde yeni "Makale İçi / Multiplex" birimi
+  // açarsanız ilgili Slot ID'yi aşağıya yazmanız yeterlidir.
   // =====================================================================
   const ADSENSE_CONFIG = {
     clientId: 'ca-pub-8893441897010358',
-    showPreviewSlots: false, // Canlı yayında gerçek AdSense birimleri + Otomatik Reklamlar aktif
+    showPreviewSlots: false,
     slots: {
-      practiceBottom: '4827331860', // katip-hizli-calis-alti
-      postExamResult: '4664514488', // katip-sonuc-tutanagi
-      guideInFeed: '2201168525'     // katip-rehber-ici
+      practiceBottom:  '4827331860', // katip-hizli-calis-alti (Yatay Responsive)
+      postExamResult:  '4664514488', // katip-sonuc-tutanagi (Sonuç Tutanağı Dikdörtgen)
+      guideInFeed:     '2201168525', // katip-rehber-ici (Rehber İçi Akış)
+      guideInArticle:  '2201168525', // Makale İçi (Fluid / In-Article)
+      footerMultiplex: '4827331860', // Önerilen İçerik Izgarası (Multiplex)
+      tabCoach:        '4827331860', // Kişisel Koç alt şerit
+      tabLessons:      '4827331860', // On Parmak alt şerit
+      tabDuel:         '4827331860', // Online Düello alt şerit
+      tabGames:        '4827331860', // Oyunlar alt şerit
+      tabProfile:      '4827331860', // Gelişim alt şerit
+      stickyAnchor:    '4827331860'  // Alt sabit kapatılabilir şerit
     }
   };
 
+  const SLOT_FORMATS = {
+    practiceBottom:  { type: 'responsive', label: 'REKLAM' },
+    postExamResult:  { type: 'rectangle',  label: 'REKLAM' },
+    guideInFeed:     { type: 'infeed',     label: 'REKLAM' },
+    guideInArticle:  { type: 'inarticle',  label: 'REKLAM' },
+    footerMultiplex: { type: 'multiplex',  label: 'SPONSORLU İÇERİKLER' },
+    tabCoach:        { type: 'infeed',     label: 'REKLAM' },
+    tabLessons:      { type: 'infeed',     label: 'REKLAM' },
+    tabDuel:         { type: 'infeed',     label: 'REKLAM' },
+    tabGames:        { type: 'infeed',     label: 'REKLAM' },
+    tabProfile:      { type: 'infeed',     label: 'REKLAM' },
+    stickyAnchor:    { type: 'anchor',     label: 'REKLAM' }
+  };
+
+  const TAB_SLOT_MAP = {
+    coach:   'tabCoach',
+    lessons: 'tabLessons',
+    duel:    'tabDuel',
+    games:   'tabGames',
+    profile: 'tabProfile'
+  };
+
   const CONSENT_KEY = 'ka_cookie_consent_v1';
+  const ANCHOR_DISMISS_KEY = 'ka_ad_anchor_dismissed_v1';
   let scriptLoaded = false;
+  let statusObserver = null;
 
   function isConfigured() {
     return /^ca-pub-\d{10,20}$/.test((ADSENSE_CONFIG.clientId || '').trim());
@@ -30,6 +61,14 @@
       return localStorage.getItem(CONSENT_KEY) || '';
     } catch (_) {
       return '';
+    }
+  }
+
+  function isAnchorDismissed() {
+    try {
+      return sessionStorage.getItem(ANCHOR_DISMISS_KEY) === '1';
+    } catch (_) {
+      return false;
     }
   }
 
@@ -46,6 +85,7 @@
       }
       ensureAdSenseScript();
       hydrateAllSlots();
+      initStickyAnchor();
     }
   }
 
@@ -64,18 +104,94 @@
     scriptLoaded = true;
   }
 
+  function ensureStatusObserver() {
+    if (statusObserver || typeof MutationObserver === 'undefined') return;
+    statusObserver = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.type === 'attributes' && m.attributeName === 'data-ad-status') {
+          syncWrapStatus(m.target);
+        }
+      }
+    });
+  }
+
+  function syncWrapStatus(insEl) {
+    if (!insEl) return;
+    const wrap = insEl.closest('.ka-ad-wrap, .ka-ad-anchor');
+    if (!wrap) return;
+    const status = insEl.getAttribute('data-ad-status') || '';
+    if (status === 'filled') {
+      wrap.classList.remove('ka-ad-pending', 'ka-ad-unfilled');
+      wrap.classList.add('ka-ad-filled');
+    } else if (status === 'unfilled') {
+      wrap.classList.remove('ka-ad-pending', 'ka-ad-filled');
+      wrap.classList.add('ka-ad-unfilled');
+    }
+  }
+
+  function watchAdElement(insEl) {
+    if (!insEl || insEl.dataset.kaWatched === '1') return;
+    insEl.dataset.kaWatched = '1';
+    ensureStatusObserver();
+    if (statusObserver) {
+      statusObserver.observe(insEl, { attributes: true, attributeFilter: ['data-ad-status'] });
+    }
+    syncWrapStatus(insEl);
+
+    // Eğer reklam uzun süre dolmazsa (örn. inceleme aşaması / AdBlock) alanı gizli tut
+    setTimeout(() => {
+      if (!insEl.getAttribute('data-ad-status')) {
+        const wrap = insEl.closest('.ka-ad-wrap, .ka-ad-anchor');
+        if (wrap && !wrap.classList.contains('ka-ad-filled')) {
+          wrap.classList.add('ka-ad-unfilled');
+          wrap.classList.remove('ka-ad-pending');
+        }
+      }
+    }, 6500);
+  }
+
+  function buildInsTag(slotKey, formatType) {
+    const client = ADSENSE_CONFIG.clientId.trim();
+    const slotId = ADSENSE_CONFIG.slots[slotKey] || '';
+    if (formatType === 'inarticle') {
+      return `<ins class="adsbygoogle"
+                   style="display:block;text-align:center;"
+                   data-ad-layout="in-article"
+                   data-ad-format="fluid"
+                   data-ad-client="${client}"
+                   data-ad-slot="${slotId}"></ins>`;
+    }
+    if (formatType === 'multiplex') {
+      return `<ins class="adsbygoogle"
+                   style="display:block"
+                   data-ad-format="autorelaxed"
+                   data-ad-client="${client}"
+                   data-ad-slot="${slotId}"></ins>`;
+    }
+    if (formatType === 'rectangle') {
+      return `<ins class="adsbygoogle"
+                   style="display:block"
+                   data-ad-client="${client}"
+                   data-ad-slot="${slotId}"
+                   data-ad-format="rectangle"
+                   data-full-width-responsive="true"></ins>`;
+    }
+    return `<ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="${client}"
+                 data-ad-slot="${slotId}"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"></ins>`;
+  }
+
   function renderSlotHtml(slotKey, labelText) {
     const slotId = ADSENSE_CONFIG.slots[slotKey] || '';
+    const meta = SLOT_FORMATS[slotKey] || { type: 'responsive', label: 'REKLAM' };
     if (isConfigured() && slotId) {
       return `
-        <div class="ka-ad-wrap" data-ad-key="${slotKey}">
-          <span class="ka-ad-label">REKLAM</span>
-          <ins class="adsbygoogle"
-               style="display:block"
-               data-ad-client="${ADSENSE_CONFIG.clientId.trim()}"
-               data-ad-slot="${slotId}"
-               data-ad-format="auto"
-               data-full-width-responsive="true"></ins>
+        <div class="ka-ad-wrap ka-ad-${meta.type} ka-ad-pending" data-ad-key="${slotKey}">
+          <span class="ka-ad-label">${labelText || meta.label}</span>
+          ${buildInsTag(slotKey, meta.type)}
         </div>
       `;
     }
@@ -84,7 +200,7 @@
       <div class="ka-ad-wrap ka-ad-preview zen-dim" data-ad-key="${slotKey}" aria-label="Reklam Alanı Önizlemesi">
         <span class="ka-ad-label">REKLAM ALANI · ADSENSE HAZIR</span>
         <div class="ka-ad-placeholder">
-          <strong>${labelText || 'Sponsorlu Alan (728×90 / Responsive)'}</strong>
+          <strong>${labelText || 'Sponsorlu Alan'}</strong>
           <small>Google AdSense <code>ca-pub-...</code> kimliğinizi <code>js/ads.js</code> dosyasına girdiğinizde otomatik aktif olur.</small>
         </div>
       </div>
@@ -95,6 +211,7 @@
     if (!container || !isConfigured() || !getConsent()) return;
     ensureAdSenseScript();
     container.querySelectorAll('ins.adsbygoogle').forEach((ins) => {
+      watchAdElement(ins);
       if (ins.dataset.kaPushed === '1') return;
       ins.dataset.kaPushed = '1';
       try {
@@ -104,7 +221,7 @@
   }
 
   function hydrateAllSlots() {
-    document.querySelectorAll('.ka-ad-wrap').forEach((wrap) => hydrateElement(wrap));
+    document.querySelectorAll('.ka-ad-wrap, .ka-ad-anchor').forEach((wrap) => hydrateElement(wrap));
   }
 
   function mountSlot(targetEl, slotKey, labelText) {
@@ -112,6 +229,56 @@
     const html = renderSlotHtml(slotKey, labelText);
     targetEl.innerHTML = html;
     if (html) hydrateElement(targetEl);
+  }
+
+  // Her sekmenin en altına, yalnızca ilk açılışta 1 dengeli reklam alanı ekler
+  function mountTabSlot(tabName) {
+    const slotKey = TAB_SLOT_MAP[tabName];
+    if (!slotKey) return;
+    const section = document.getElementById(`tab-${tabName}`);
+    if (!section) return;
+    const slotId = `ad-slot-tab-${tabName}`;
+    let holder = section.querySelector(`#${slotId}`);
+    if (!holder) {
+      holder = document.createElement('div');
+      holder.id = slotId;
+      holder.className = 'ad-slot-container ad-slot-tab zen-dim no-print';
+      section.appendChild(holder);
+    }
+    if (!holder.dataset.kaMounted) {
+      holder.dataset.kaMounted = '1';
+      mountSlot(holder, slotKey);
+    } else {
+      hydrateElement(holder);
+    }
+  }
+
+  // Alt sabit, kapatılabilir şerit reklam (yazı yazarken otomatik gizlenir, dolmazsa görünmez)
+  function initStickyAnchor() {
+    if (!isConfigured() || !getConsent() || isAnchorDismissed()) return;
+    if (document.getElementById('ka-ad-anchor')) return;
+    const slotId = ADSENSE_CONFIG.slots.stickyAnchor || '';
+    if (!slotId) return;
+
+    const anchor = document.createElement('div');
+    anchor.id = 'ka-ad-anchor';
+    anchor.className = 'ka-ad-anchor ka-ad-pending no-print';
+    anchor.setAttribute('aria-label', 'Alt Reklam Şeridi');
+    anchor.innerHTML = `
+      <div class="ka-ad-anchor-inner">
+        <span class="ka-ad-label">REKLAM</span>
+        <button type="button" class="ka-ad-anchor-close" aria-label="Reklamı gizle" title="Kapat">✕</button>
+        ${buildInsTag('stickyAnchor', 'responsive')}
+      </div>
+    `;
+    document.body.appendChild(anchor);
+    anchor.querySelector('.ka-ad-anchor-close').addEventListener('click', () => {
+      try {
+        sessionStorage.setItem(ANCHOR_DISMISS_KEY, '1');
+      } catch (_) {}
+      anchor.remove();
+    });
+    hydrateElement(anchor);
   }
 
   function renderCookieBanner() {
@@ -175,16 +342,24 @@
       }
       ensureAdSenseScript();
     }
+
     const guideSlot = document.getElementById('ad-slot-guide');
-    if (guideSlot) {
-      mountSlot(guideSlot, 'guideInFeed', 'Rehber İçi Reklam Alanı (Responsive Display / Multiplex)');
-    }
+    if (guideSlot) mountSlot(guideSlot, 'guideInFeed');
+
+    const inArticleSlot = document.getElementById('ad-slot-guide-inarticle');
+    if (inArticleSlot) mountSlot(inArticleSlot, 'guideInArticle');
+
+    const multiplexSlot = document.getElementById('ad-slot-footer-multiplex');
+    if (multiplexSlot) mountSlot(multiplexSlot, 'footerMultiplex');
+
     renderCookieBanner();
+    initStickyAnchor();
   }
 
   KA.ads = {
     init,
     mountSlot,
+    mountTabSlot,
     renderSlotHtml,
     hydrateElement,
     isConfigured,

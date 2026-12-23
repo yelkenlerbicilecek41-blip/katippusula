@@ -367,6 +367,10 @@
     else if (tabName === 'duel') KA.duel.onTabActivate();
     else if (tabName === 'games') KA.games.onTabActivate();
     else if (tabName === 'profile') renderProfileTab();
+
+    if (KA.ads && KA.ads.mountTabSlot) {
+      KA.ads.mountTabSlot(tabName);
+    }
   }
 
   function getActiveTab() {
