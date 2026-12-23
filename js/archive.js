@@ -420,11 +420,12 @@
 
   function getAllArchiveTexts() {
     const custom = (KA.storage && KA.storage.getCustomArchive) ? KA.storage.getCustomArchive() : [];
+    const extra = KA.archiveExtra || [];
     const base = (KA.texts && KA.texts.EXAM_TEXTS) ? KA.texts.EXAM_TEXTS : [];
-    // Deduplicate by id: custom first, then PGM_ARCHIVE, then base EXAM_TEXTS
+    // Deduplicate by id: custom first, then PGM_ARCHIVE, then EXTRA_ARCHIVE, then base EXAM_TEXTS
     const seen = new Set();
     const list = [];
-    [...custom, ...PGM_ARCHIVE, ...base].forEach(item => {
+    [...custom, ...PGM_ARCHIVE, ...extra, ...base].forEach(item => {
       if (!item || seen.has(item.id)) return;
       seen.add(item.id);
       list.push(item);
