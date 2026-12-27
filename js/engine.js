@@ -43,11 +43,14 @@
     archiveFilter: 'all',
     archiveSearch: '',
     guideController: null,
+    runSeq: 0,
+    suppressRoutePush: false,
     dom: {}
   };
 
   function init(root) {
     state.dom.root = root;
+    state.suppressRoutePush = true;
     const p = KA.storage.getProfile();
     if (p && p.coachProfile && p.coachProfile.examFormat === 'imlali') {
       state.imlali = true;
@@ -55,6 +58,7 @@
     renderShell();
     bindEvents();
     loadNewText();
+    state.suppressRoutePush = false;
   }
 
   // ======================================================
@@ -1135,6 +1139,35 @@
     }
   }
 
+  function getPracticeRouteInfo(mode, extra) {
+    const obj = state.currentTextObj;
+    const dur = state.durationSec || 180;
+    const durMin = Math.max(1, Math.round(dur / 60));
+    const sp = new URLSearchParams();
+    sp.set('tab', 'practice');
+    if (obj && obj.code && /^(PGM|ICRA|CTE)-\d+$/i.test(obj.code)) {
+      sp.set('pgm', obj.code.toUpperCase());
+    } else if (obj && obj.id) {
+      sp.set('metin', obj.id);
+    }
+    sp.set('dur', String(dur));
+    if (mode === 'result') {
+      sp.set('sonuc', '1');
+      sp.set('deneme', String(state.runSeq));
+    }
+    const label = obj ? `${obj.code ? obj.code + ': ' : ''}${obj.title || 'Sınav Metni'}` : 'Sınav Metni';
+    const title = mode === 'result'
+      ? `Sonuç Tutanağı (${extra && typeof extra.correctWords === 'number' ? extra.correctWords : 0} Net) — ${label} | KatipPusula`
+      : `${label} — ${durMin} Dk Sınav | KatipPusula`;
+    return { url: '/?' + sp.toString(), title };
+  }
+
+  function syncPracticeRoute(mode, extra) {
+    if (!KA.ads || !KA.ads.syncRoute) return;
+    const info = getPracticeRouteInfo(mode, extra);
+    KA.ads.syncRoute(info.url, info.title, { replace: Boolean(state.suppressRoutePush) });
+  }
+
   // ======================================================
   // TEXT LOADING & EXAM LIFECYCLE
   // ======================================================
@@ -1143,6 +1176,7 @@
     state.currentTextObj = KA.texts.getRandomExamText(state.category === 'ozel' ? 'hukuk' : state.category, exclude);
     if (state.category === 'ozel') state.category = 'hukuk';
     rebuildWordsFromCurrent();
+    syncPracticeRoute('text');
   }
 
   function loadSpecificText(title, rawText, durationSec, imlali) {
@@ -1153,10 +1187,13 @@
     if (typeof imlali === 'boolean') state.imlali = imlali;
     syncControlPills();
     rebuildWordsFromCurrent();
+    syncPracticeRoute('text');
     focusTextarea();
   }
 
-  function loadArchiveText(textObj, durationSec, imlali) {
+  function loadArchiveText(textObj, durationSec, imlali, opts) {
+    const prevSuppress = state.suppressRoutePush;
+    if (opts && (opts.fromPopstate || opts.replaceRoute)) state.suppressRoutePush = true;
     state.coachAssignment = null;
     state.dom.coachBanner.classList.add('hidden');
     state.category = textObj.category || 'hukuk';
@@ -1165,6 +1202,8 @@
     if (typeof imlali === 'boolean') state.imlali = imlali;
     syncControlPills();
     rebuildWordsFromCurrent();
+    syncPracticeRoute('text');
+    state.suppressRoutePush = prevSuppress;
     focusTextarea();
   }
 
@@ -1188,6 +1227,7 @@
     }
     syncControlPills();
     rebuildWordsFromCurrent();
+    syncPracticeRoute('text');
     focusTextarea();
   }
 
@@ -1812,6 +1852,7 @@
         <div class="result-actions no-print">
           ${r.wasCoach ? '<button class="btn-primary" id="res-back-coach">🧠 Kişisel Koç Raporuna Dön →</button>' : '<button class="btn-primary" id="res-next">🎲 Yeni Sınav Metniyle Devam Et</button>'}
           <button class="btn-secondary" id="res-retry">↺ Aynı Metni Tekrarla</button>
+          ${(state.currentTextObj && state.currentTextObj.code && KA.metinSlugs && KA.metinSlugs[state.currentTextObj.code]) ? `<a class="btn-secondary" href="/metin/${KA.metinSlugs[state.currentTextObj.code]}" style="text-decoration:none">📊 Zorluk Analizi</a>` : ''}
           <button class="btn-secondary" id="res-print">🖨️ Tutanağı Yazdır / PDF</button>
           <button class="btn-secondary" id="res-share">📤 Sonucu Paylaş</button>
           <button class="btn-ghost" id="res-duel">⚔️ Online Düello</button>
@@ -1820,6 +1861,8 @@
       </div>
     `;
 
+    state.runSeq += 1;
+    syncPracticeRoute('result', { correctWords: ev.correctWords });
     state.dom.result.classList.remove('hidden');
     const resAdSlot = state.dom.result.querySelector('#ad-slot-post-exam');
     if (resAdSlot && KA.ads) {
@@ -1867,6 +1910,7 @@
     }
     state.dom.result.querySelector('#res-retry').addEventListener('click', () => {
       resetRun();
+      syncPracticeRoute('text');
       focusTextarea();
     });
     state.dom.result.querySelector('#res-duel').addEventListener('click', () => KA.app.switchTab('duel'));
@@ -1925,6 +1969,7 @@
           <div class="ad-card-foot">
             ${best ? `<span class="ad-best mono">✓ En iyi: ${best.words} kel/3dk (%${best.accuracy})</span>` : `<span class="ad-era">${item.era || 'Sınav Metni'}</span>`}
             <div class="ad-foot-btns">
+              ${(item.code && KA.metinSlugs && KA.metinSlugs[item.code]) ? `<a class="btn-ghost btn-xs" href="/metin/${KA.metinSlugs[item.code]}" style="text-decoration:none" title="Zorluk puanı ve sık hatalı kelimeler">📊 Analiz</a>` : ''}
               ${isCustom ? `<button class="btn-ghost btn-xs" data-del-usr="${item.id}" title="Sil">🗑️</button>` : ''}
               <button class="btn-primary btn-xs" data-pick-txt="${item.id}">Seç & Çalış</button>
             </div>
@@ -1990,6 +2035,8 @@
     loadArchiveText,
     loadCoachAssignment,
     renderGuideKeyboard,
-    evaluateOfficialExam
+    evaluateOfficialExam,
+    getCurrentTextObj: () => state.currentTextObj,
+    getCurrentRoute: () => getPracticeRouteInfo('text')
   };
 })();

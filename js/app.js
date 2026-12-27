@@ -2,6 +2,16 @@
   window.KA = window.KA || {};
 
   let activeTab = 'practice';
+  let isBooting = true;
+
+  const TAB_TITLES = {
+    practice: 'KatipPusula — 2026/2027 Zabıt Katipliği Klavye Sınavı Simülatörü',
+    coach: 'Kişisel Koç & Hata Analizi | KatipPusula',
+    lessons: 'F & Q Klavye On Parmak Dersleri | KatipPusula',
+    duel: 'Online Klavye Düellosu (1v1) | KatipPusula',
+    games: 'Klavye Hız ve Refleks Oyunları | KatipPusula',
+    profile: 'Gelişim ve İstatistikler | KatipPusula'
+  };
 
   function init() {
     const profile = KA.storage.getProfile();
@@ -53,6 +63,28 @@
 
     // Support SEO landing-page deep links (?tab=lessons, ?layout=Q, ?dur=60, ?pgm=PGM-05, ?import=session, ?kura=1)
     handleQueryParams();
+    isBooting = false;
+    window.addEventListener('popstate', handlePopstate);
+  }
+
+  function handlePopstate() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get('tab') || 'practice';
+      if (['practice', 'coach', 'lessons', 'duel', 'games', 'profile'].includes(tab)) {
+        switchTab(tab, { fromPopstate: true });
+      }
+      const pgmCode = params.get('pgm');
+      if (tab === 'practice' && pgmCode && KA.archive && KA.practice && KA.practice.loadArchiveText) {
+        const cur = KA.practice.getCurrentTextObj ? KA.practice.getCurrentTextObj() : null;
+        if (!cur || (cur.code || '').toUpperCase() !== pgmCode.toUpperCase()) {
+          const all = KA.archive.getAllArchiveTexts();
+          const found = all.find(t => (t.code || '').toUpperCase() === pgmCode.toUpperCase());
+          const dur = parseInt(params.get('dur') || '180', 10) || 180;
+          if (found) KA.practice.loadArchiveText(found, dur, false, { fromPopstate: true });
+        }
+      }
+    } catch (_) {}
   }
 
   function handleQueryParams() {
@@ -64,7 +96,7 @@
       }
       const tab = params.get('tab');
       if (tab && ['practice', 'coach', 'lessons', 'duel', 'games', 'profile'].includes(tab)) {
-        switchTab(tab);
+        switchTab(tab, { replaceRoute: true });
       }
       const dur = params.get('dur');
       if (dur && ['60', '180', '300'].includes(dur)) {
@@ -84,7 +116,8 @@
       if (pgmCode && KA.archive && KA.practice && KA.practice.loadArchiveText) {
         const all = KA.archive.getAllArchiveTexts();
         const found = all.find(t => (t.code || '').toUpperCase() === pgmCode.toUpperCase());
-        if (found) KA.practice.loadArchiveText(found, 180, false);
+        const pDur = dur && ['60', '180', '300'].includes(dur) ? parseInt(dur, 10) : 180;
+        if (found) KA.practice.loadArchiveText(found, pDur, false, { replaceRoute: true });
       }
       if (params.get('kura') === '1') {
         const kuraBtn = document.getElementById('ec-kura-btn');
@@ -345,8 +378,9 @@
     }
   }
 
-  function switchTab(tabName) {
+  function switchTab(tabName, opts) {
     if (activeTab === tabName) return;
+    const options = opts || {};
 
     if (activeTab === 'games' && KA.games.onTabDeactivate) {
       KA.games.onTabDeactivate();
@@ -370,6 +404,16 @@
 
     if (KA.ads && KA.ads.mountTabSlot) {
       KA.ads.mountTabSlot(tabName);
+    }
+
+    if (KA.ads && KA.ads.syncRoute && !options.fromPopstate) {
+      const replace = Boolean(isBooting || options.replaceRoute);
+      if (tabName === 'practice' && KA.practice && KA.practice.getCurrentRoute) {
+        const info = KA.practice.getCurrentRoute();
+        KA.ads.syncRoute(info.url, info.title, { replace });
+      } else {
+        KA.ads.syncRoute('/?tab=' + encodeURIComponent(tabName), TAB_TITLES[tabName] || document.title, { replace });
+      }
     }
   }
 

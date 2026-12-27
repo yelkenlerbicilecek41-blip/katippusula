@@ -119,6 +119,24 @@
     } catch (_) {}
   }
 
+  // SPA / test / metin geçişlerinde URL ve başlık günceller.
+  // GA4 Enhanced Measurement açıksa history.pushState otomatik page_view üretir;
+  // çift sayım olmaması için burada ayrıca manuel page_view GÖNDERİLMEZ.
+  function syncRoute(urlPath, pageTitle, opts) {
+    const options = opts || {};
+    if (pageTitle) {
+      document.title = pageTitle;
+    }
+    if (!urlPath || !window.history || typeof history.pushState !== 'function') return;
+    try {
+      const current = window.location.pathname + window.location.search;
+      if (urlPath === current) return;
+      const stateObj = { kaUrl: urlPath, ts: Date.now() };
+      if (options.replace) history.replaceState(stateObj, '', urlPath);
+      else history.pushState(stateObj, '', urlPath);
+    } catch (_) {}
+  }
+
   function getConsent() {
     try {
       return localStorage.getItem(CONSENT_KEY) || '';
@@ -435,6 +453,7 @@
     isConfigured,
     isAnalyticsConfigured,
     trackEvent,
+    syncRoute,
     getConfig: () => ({ ...ADSENSE_CONFIG }),
     getAnalyticsConfig: () => ({ ...ANALYTICS_CONFIG })
   };

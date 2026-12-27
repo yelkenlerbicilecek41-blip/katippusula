@@ -2,116 +2,650 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://katippusula.com.tr/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://katippusula.com.tr/2027-zabit-katipligi-alimi-ve-sinav-rehberi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/2027-zabit-katipligi-sinav-metinleri</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/2027-zabit-katipligi-mulakat-sorulari</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://katippusula.com.tr/3-dakika-klavye-hiz-testi</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/zabit-katibi-sinav-metinleri</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/imlasiz-metin-cevirici</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/baraj-ve-hiz-hesaplama</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/zabit-katipligi-mulakat-sorulari-2026</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/adalet-bakanligi-onparmak-ekrani</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/klavye-hiz-testi-1-dakika</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/icra-katipligi-klavye-sinavi</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/cezaevi-cte-katipligi-sinavi</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/f-klavye-on-parmak-dersleri</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/q-klavye-on-parmak-dersleri</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/f-klavye-vs-q-klavye</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/zabit-katibi-nasil-olunur-2026</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/online-klavye-duellosu</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/hakkimizda</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/gizlilik-politikasi</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.40</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/kullanim-kosullari</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.40</priority>
   </url>
   <url>
     <loc>https://katippusula.com.tr/iletisim</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.50</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-01-suc-kavrami-ve-toplumsal-duzen</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-02-ceza-turleri-ve-yaptirim-amaci</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-03-kast-ve-manevi-unsur</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-04-taksir-ve-ozen-yukumlulugu</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-05-suca-tesebbus-ve-icra-hareketleri</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-06-gonullu-vazgecme-ilkesi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-07-haksiz-tahrik-ve-kusur-azalmasi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-08-mesru-savunma-ve-zorunluluk-hali</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-09-suca-istirak-ve-sorumluluk-dagilimi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-10-cezanin-ertelenmesi-ve-denetim-sureci</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-11-sorusturma-evresi-ve-suphe-dereceleri</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-12-sanigin-durusmadaki-haklari-ve-savunma</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-13-on-inceleme-ve-sozlu-yargilama-asamasi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-14-taniklik-ve-yemin-usulu</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-15-bilirkisi-incelemesi-ve-kesif-islemi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-16-tutuklama-ve-adli-kontrol-tedbirleri</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-17-ispat-yuku-ve-hukuka-uygun-deliller</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-18-durusma-duzeni-aleniyet-ve-tutanaklar</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-19-icra-takibi-ve-alacaklarin-tahsili</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-20-uyap-bilisim-sistemi-ve-dijital-adliye</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-21-cumhuriyetin-temel-nitelikleri-ve-esitlik</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-22-hak-arama-hurriyeti-ve-adil-yargilanma</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-23-kisi-hurriyeti-guvenligi-ve-konut-dokunulmazligi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-24-yargi-bagimsizligi-ve-hakimlik-teminati</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-25-kamu-gorevlilerinin-odev-ve-sorumluluklari</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-26-idari-islemler-ve-yargisal-denetim</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-27-bilim-merak-ve-elestirel-dusunce</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-28-kutuphanelerin-sessiz-hazinesi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-29-turkce-ekler-yumusak-g-ve-seri-gecisler</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-30-resmi-yazisma-sayilar-ve-karar-formati</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/icra-01-odeme-emri-itiraz-ve-takibin-kesinlesmesi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/icra-02-haciz-islemleri-kiymet-takdiri-ve-satis-usulu</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/icra-03-ilamli-icra-icra-kefaleti-ve-tahliye-surecleri</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/cte-01-ceza-infaz-kurumlarinda-gozlem-ve-siniflandirma</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/cte-02-hukumlu-haklari-iyilestirme-ve-egitim-programlari</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/cte-03-denetimli-serbestlik-kosullu-saliverme-ve-infaz-takibi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-31-cezalandirmada-orantililik-ve-bireysellestirme</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-32-sucun-nitelikli-halleri-ve-zincirleme-suc</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-33-etkin-pismanlik-ve-zararin-giderilmesi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-34-sikayete-bagli-suclar-ve-uzlastirma-sureci</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-35-hukmun-aciklanmasinin-geri-birakilmasi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-36-ozel-hayatin-gizliligi-ve-haberlesme-hurriyeti</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-37-kamu-guvenine-karsi-suclar-ve-belgede-sahtecilik</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-38-adliyeye-karsi-suclar-ve-yalan-taniklik</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-39-bilisim-sistemlerine-girme-ve-verileri-bozma</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-40-dava-ve-ceza-zamanasimi-kavramlari</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-41-dilekceler-asamasi-ve-iddianin-genisletilmesi-yasagi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-42-gorev-ve-yetki-kurallari-ile-dava-sartlari</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-43-ihtiyati-tedbir-ve-gecici-hukuki-korumalar</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-44-tebligat-usulu-ve-elektronik-tebligat-sistemi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-45-istinaf-incelemesi-ve-bolge-adliye-mahkemeleri</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-46-temyiz-kanun-yolu-ve-yargitayin-islevi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-47-arabuluculuk-ve-alternatif-uyusmazlik-cozumleri</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-48-miras-hukuku-ve-veraset-ilami-islemleri</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-49-tuketici-haklari-ve-tuketici-hakem-heyetleri</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-50-kira-sozlesmeleri-ve-tahliye-sebepleri</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/icra-04-itirazin-iptali-ve-itirazin-kaldirilmasi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/icra-05-maas-haczi-ve-ucuncu-kisiye-haciz-ihbarnamesi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/icra-06-kambiyo-senetlerine-ozgu-haciz-yolu</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/icra-07-ihtiyati-haciz-karari-ve-infaz-sureci</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/icra-08-istihkak-davasi-ve-ucuncu-kisilerin-haklari</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/icra-09-elektronik-satis-portali-ve-ihale-asamasi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/icra-10-sira-cetveli-ve-alacaklilar-arasi-paylastirma</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/icra-11-icra-harclari-masraflar-ve-reddiyat-islemleri</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/icra-12-konkordato-ve-iflas-sureclerinde-temel-ilkeler</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/icra-13-teblig-imkansizligi-ve-adres-arastirma-islemleri</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/cte-04-muddetname-hazirlama-ve-ceza-suresi-hesabi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/cte-05-acik-ve-kapali-ceza-infaz-kurumlari-arasi-ayrim</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/cte-06-infaz-hakimliginin-gorev-ve-yetki-alani</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/cte-07-disiplin-cezalari-ve-kurum-ici-duzen</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/cte-08-isyurdu-faaliyetleri-ve-mesleki-egitim</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/cte-09-ziyaret-acik-gorus-ve-iletisim-haklari</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/cte-10-hukumlu-nakil-islemleri-ve-guvenlik-planlamasi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/cte-11-denetimli-serbestlikte-bireysel-denetim-plani</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/cte-12-saglik-hizmetlerine-erisim-ve-revir-islemleri</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/cte-13-iyi-hal-degerlendirmesi-ve-kurul-kararlari</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-51-devlet-memurlarinin-disiplin-sorumlulugu</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-52-bilgi-edinme-hakki-ve-idari-seffaflik</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-53-resmi-yazisma-kurallari-ve-kurumsal-uslup</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-54-kisisel-verilerin-korunmasi-ve-veri-guvenligi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-55-zaman-yonetimi-ve-odaklanma-aliskanligi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-56-anadolu-cografyasi-ve-kulturel-zenginlik</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-57-cevre-bilinci-ve-surdurulebilir-gelecek</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-58-hukuki-ekler-ve-hizli-parmaga-gecis-calismasi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-59-sessiz-harf-kumeleri-ve-denge-egzersizi</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://katippusula.com.tr/metin/pgm-60-bolge-adliye-mahkemesi-gerekceli-karar-metni</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
   </url>
 </urlset>
