@@ -8,7 +8,7 @@
   // Google Consent Mode v2 uyumlu olarak otomatik yüklenir.
   // =====================================================================
   const ANALYTICS_CONFIG = {
-    measurementId: '' // GA4 oluşturulduğunda G-XXXXXXXXXX yazılır
+    measurementId: 'G-YBR4GPTXH5'
   };
 
   const ADSENSE_CONFIG = {
