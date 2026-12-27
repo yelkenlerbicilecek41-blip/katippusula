@@ -2,11 +2,15 @@
   window.KA = window.KA || {};
 
   // =====================================================================
-  // GOOGLE ADSENSE YAPILANDIRMASI (ÇOKLU FORMAT & DENGELİ YERLEŞİM)
-  // Tüm birimler mevcut onaylı Publisher ID ve Slot ID'ler ile çalışır.
-  // İleride AdSense panelinde yeni "Makale İçi / Multiplex" birimi
-  // açarsanız ilgili Slot ID'yi aşağıya yazmanız yeterlidir.
+  // GOOGLE ADSENSE & ANALYTICS (GA4) YAPILANDIRMASI
+  // Tüm reklam birimleri mevcut onaylı Publisher ID ve Slot ID'ler ile
+  // çalışır. GA4 ölçüm kimliği (G-XXXXXXXXXX) aşağıya girildiğinde
+  // Google Consent Mode v2 uyumlu olarak otomatik yüklenir.
   // =====================================================================
+  const ANALYTICS_CONFIG = {
+    measurementId: '' // GA4 oluşturulduğunda G-XXXXXXXXXX yazılır
+  };
+
   const ADSENSE_CONFIG = {
     clientId: 'ca-pub-8893441897010358',
     showPreviewSlots: false,
@@ -50,10 +54,69 @@
   const CONSENT_KEY = 'ka_cookie_consent_v1';
   const ANCHOR_DISMISS_KEY = 'ka_ad_anchor_dismissed_v1';
   let scriptLoaded = false;
+  let gaScriptLoaded = false;
   let statusObserver = null;
 
   function isConfigured() {
     return /^ca-pub-\d{10,20}$/.test((ADSENSE_CONFIG.clientId || '').trim());
+  }
+
+  function isAnalyticsConfigured() {
+    return /^G-[A-Z0-9]{6,15}$/i.test((ANALYTICS_CONFIG.measurementId || '').trim());
+  }
+
+  function ensureDataLayer() {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+    }
+  }
+
+  function getConsentParams(consentVal) {
+    const granted = consentVal === 'all';
+    return {
+      ad_storage: granted ? 'granted' : 'denied',
+      ad_user_data: granted ? 'granted' : 'denied',
+      ad_personalization: granted ? 'granted' : 'denied',
+      analytics_storage: granted ? 'granted' : 'denied'
+    };
+  }
+
+  function ensureGA4(consentVal) {
+    if (!isAnalyticsConfigured()) return;
+    const id = ANALYTICS_CONFIG.measurementId.trim();
+    ensureDataLayer();
+    if (!gaScriptLoaded && !document.querySelector('script[data-ka-ga4="1"]')) {
+      window.gtag('consent', 'default', {
+        ...getConsentParams(consentVal),
+        wait_for_update: 500
+      });
+      window.gtag('js', new Date());
+      window.gtag('config', id, { anonymize_ip: true });
+      const s = document.createElement('script');
+      s.async = true;
+      s.dataset.kaGa4 = '1';
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+      document.head.appendChild(s);
+      gaScriptLoaded = true;
+    } else if (consentVal) {
+      updateGAConsent(consentVal);
+    }
+  }
+
+  function updateGAConsent(consentVal) {
+    if (!isAnalyticsConfigured()) return;
+    ensureDataLayer();
+    window.gtag('consent', 'update', getConsentParams(consentVal));
+  }
+
+  function trackEvent(name, params) {
+    if (!name || typeof window.gtag !== 'function' || !isAnalyticsConfigured()) return;
+    try {
+      window.gtag('event', name, params || {});
+    } catch (_) {}
   }
 
   function getConsent() {
@@ -78,6 +141,10 @@
     } catch (_) {}
     const bar = document.getElementById('ka-cookie-banner');
     if (bar) bar.classList.add('hidden');
+    if (isAnalyticsConfigured()) {
+      ensureGA4(val);
+      updateGAConsent(val);
+    }
     if (isConfigured()) {
       if (val === 'essential') {
         window.adsbygoogle = window.adsbygoogle || [];
@@ -335,6 +402,9 @@
 
   function init() {
     const consent = getConsent();
+    if (isAnalyticsConfigured() && consent) {
+      ensureGA4(consent);
+    }
     if (isConfigured() && consent) {
       if (consent === 'essential') {
         window.adsbygoogle = window.adsbygoogle || [];
@@ -363,6 +433,9 @@
     renderSlotHtml,
     hydrateElement,
     isConfigured,
-    getConfig: () => ({ ...ADSENSE_CONFIG })
+    isAnalyticsConfigured,
+    trackEvent,
+    getConfig: () => ({ ...ADSENSE_CONFIG }),
+    getAnalyticsConfig: () => ({ ...ANALYTICS_CONFIG })
   };
 })();

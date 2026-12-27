@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://katippusula.vercel.app/sitemap.xml
+Sitemap: https://katippusula.com.tr/sitemap.xml
