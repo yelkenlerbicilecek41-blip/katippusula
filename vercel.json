@@ -23,6 +23,17 @@
       ],
       "destination": "https://katippusula.com.tr/:path*",
       "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "katippusula.vercel.app"
+        }
+      ],
+      "destination": "https://katippusula.com.tr/:path*",
+      "permanent": true
     }
   ],
   "headers": [
