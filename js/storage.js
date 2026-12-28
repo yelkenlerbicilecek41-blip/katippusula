@@ -2,6 +2,12 @@
   window.KA = window.KA || {};
 
   const STORAGE_KEY = 'katip_arena_profile_v1';
+  const COOKIE_KEY = 'ka_profile_core_v1';
+  const IDB_NAME = 'katip_pusula_db';
+  const IDB_STORE = 'kv';
+  const IDB_KEY = 'profile_v1';
+  const storageStatus = { localStorageOk: true, cookieOk: true, lastError: '' };
+  let hadLocalRecord = false;
 
   const RANKS = [
     { minXp: 0, title: 'Stajyer Katip', badge: '🌱', color: '#64748b' },
@@ -118,52 +124,277 @@
     };
   }
 
-  let profile = load();
+  function mergeProfileData(parsed) {
+    const def = createDefaultProfile();
+    if (!parsed || typeof parsed !== 'object') return def;
+    const merged = Object.assign({}, def, parsed);
+    merged.gameScores = Object.assign({}, def.gameScores, parsed.gameScores || {});
+    merged.audioSettings = Object.assign({}, def.audioSettings, parsed.audioSettings || {});
+    merged.coachProfile = Object.assign({}, def.coachProfile, parsed.coachProfile || {});
+    merged.coachTelemetry = Object.assign({}, def.coachTelemetry, parsed.coachTelemetry || {});
+    merged.coachTelemetry.handStats = Object.assign({}, def.coachTelemetry.handStats, (parsed.coachTelemetry && parsed.coachTelemetry.handStats) || {});
+    merged.coachTelemetry.keyLatency = (parsed.coachTelemetry && parsed.coachTelemetry.keyLatency) || {};
+    merged.coachTelemetry.bigramStats = (parsed.coachTelemetry && parsed.coachTelemetry.bigramStats) || {};
+    merged.coachTelemetry.consistencyHistory = Array.isArray(merged.coachTelemetry.consistencyHistory) ? merged.coachTelemetry.consistencyHistory : [];
+    merged.coachTelemetry.enduranceHistory = Array.isArray(merged.coachTelemetry.enduranceHistory) ? merged.coachTelemetry.enduranceHistory : [];
+    merged.coachTelemetry.completedTextIds = Array.isArray(merged.coachTelemetry.completedTextIds) ? merged.coachTelemetry.completedTextIds : [];
+    merged.coachTelemetry.textBestScores = (parsed.coachTelemetry && parsed.coachTelemetry.textBestScores) || {};
+    merged.coachTelemetry.favoriteTextIds = Array.isArray(merged.coachTelemetry.favoriteTextIds) ? merged.coachTelemetry.favoriteTextIds : [];
+    merged.coachTelemetry.dailyWorkout = Object.assign({}, def.coachTelemetry.dailyWorkout, (parsed.coachTelemetry && parsed.coachTelemetry.dailyWorkout) || {});
+    merged.customArchive = Array.isArray(parsed.customArchive) ? parsed.customArchive : [];
+    merged.keyStats = parsed.keyStats || {};
+    merged.lessonStars = parsed.lessonStars || {};
+    merged.history = Array.isArray(parsed.history) ? parsed.history : [];
+    merged.achievements = Array.isArray(parsed.achievements) ? parsed.achievements : [];
+    // Reset daily counter & daily coach workout if new day
+    const today = todayStr();
+    if (merged.dailyDate !== today) {
+      merged.dailyDate = today;
+      merged.dailyCompleted = 0;
+    }
+    if (merged.coachTelemetry.dailyWorkout.date !== today) {
+      merged.coachTelemetry.dailyWorkout = { date: today, completedSteps: [], bonusAwarded: false };
+    }
+    return merged;
+  }
+
+  function writeCookieBackup(prof) {
+    try {
+      if (typeof document === 'undefined' || typeof document.cookie !== 'string') return;
+      const core = {
+        id: prof.id,
+        name: prof.name,
+        avatar: prof.avatar,
+        theme: prof.theme,
+        preferredLayout: prof.preferredLayout,
+        virtualKeyboard: prof.virtualKeyboard,
+        xp: prof.xp,
+        streak: prof.streak,
+        lastActiveDate: prof.lastActiveDate,
+        dailyCompleted: prof.dailyCompleted,
+        dailyDate: prof.dailyDate,
+        best3MinWords: prof.best3MinWords,
+        bestWpm: prof.bestWpm,
+        totalWordsTyped: prof.totalWordsTyped,
+        totalSessions: prof.totalSessions,
+        duelsPlayed: prof.duelsPlayed,
+        duelsWon: prof.duelsWon,
+        lessonStars: prof.lessonStars || {},
+        achievements: Array.isArray(prof.achievements) ? prof.achievements.slice(0, 30) : [],
+        gameScores: prof.gameScores || {}
+      };
+      const encoded = encodeURIComponent(JSON.stringify(core));
+      if (encoded.length > 3400) {
+        delete core.lessonStars;
+        const compact = encodeURIComponent(JSON.stringify(core));
+        if (compact.length > 3400) return;
+        const sec = (typeof location !== 'undefined' && location.protocol === 'https:') ? '; Secure' : '';
+        document.cookie = `${COOKIE_KEY}=${compact}; max-age=31536000; path=/; SameSite=Lax${sec}`;
+      } else {
+        const sec = (typeof location !== 'undefined' && location.protocol === 'https:') ? '; Secure' : '';
+        document.cookie = `${COOKIE_KEY}=${encoded}; max-age=31536000; path=/; SameSite=Lax${sec}`;
+      }
+      storageStatus.cookieOk = true;
+    } catch (_) {
+      storageStatus.cookieOk = false;
+    }
+  }
+
+  function readCookieBackup() {
+    try {
+      if (typeof document === 'undefined' || !document.cookie) return null;
+      const parts = document.cookie.split(';');
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i].trim();
+        if (p.startsWith(COOKIE_KEY + '=')) {
+          const val = p.slice(COOKIE_KEY.length + 1);
+          if (!val) return null;
+          return JSON.parse(decodeURIComponent(val));
+        }
+      }
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function openIdb() {
+    return new Promise((resolve, reject) => {
+      try {
+        if (typeof indexedDB === 'undefined' || !indexedDB) return reject(new Error('no_idb'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error('idb_open_err'));
+      } catch (e) {
+        reject(e);
+      }
+    });
+  }
+
+  function writeIdbBackup(prof) {
+    try {
+      if (typeof indexedDB === 'undefined' || !indexedDB) return;
+      const snapshot = JSON.stringify(prof);
+      openIdb().then((db) => {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(snapshot, IDB_KEY);
+          tx.oncomplete = () => { try { db.close(); } catch (_) {} };
+          tx.onerror = () => { try { db.close(); } catch (_) {} };
+        } catch (_) {
+          try { db.close(); } catch (__) {}
+        }
+      }).catch(() => {});
+    } catch (_) {}
+  }
+
+  function hydrateFromIdb() {
+    if (hadLocalRecord) return;
+    if (typeof indexedDB === 'undefined' || !indexedDB) return;
+    openIdb().then((db) => {
+      try {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+        req.onsuccess = () => {
+          try {
+            const raw = req.result;
+            if (typeof raw === 'string' && raw.length > 2) {
+              const parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === 'object' && (parsed.xp > 0 || parsed.totalSessions > 0 || parsed.name)) {
+                profile = mergeProfileData(parsed);
+                hadLocalRecord = true;
+                try {
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+                  storageStatus.localStorageOk = true;
+                } catch (_) {}
+                writeCookieBackup(profile);
+                document.dispatchEvent(new CustomEvent('ka:profile-updated', { detail: profile }));
+              }
+            }
+          } catch (_) {}
+          try { db.close(); } catch (_) {}
+        };
+        req.onerror = () => { try { db.close(); } catch (_) {} };
+      } catch (_) {
+        try { db.close(); } catch (__) {}
+      }
+    }).catch(() => {});
+  }
 
   function load() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return createDefaultProfile();
-      const parsed = JSON.parse(raw);
-      const def = createDefaultProfile();
-      const merged = Object.assign({}, def, parsed);
-      merged.gameScores = Object.assign({}, def.gameScores, parsed.gameScores || {});
-      merged.audioSettings = Object.assign({}, def.audioSettings, parsed.audioSettings || {});
-      merged.coachProfile = Object.assign({}, def.coachProfile, parsed.coachProfile || {});
-      merged.coachTelemetry = Object.assign({}, def.coachTelemetry, parsed.coachTelemetry || {});
-      merged.coachTelemetry.handStats = Object.assign({}, def.coachTelemetry.handStats, (parsed.coachTelemetry && parsed.coachTelemetry.handStats) || {});
-      merged.coachTelemetry.keyLatency = (parsed.coachTelemetry && parsed.coachTelemetry.keyLatency) || {};
-      merged.coachTelemetry.bigramStats = (parsed.coachTelemetry && parsed.coachTelemetry.bigramStats) || {};
-      merged.coachTelemetry.consistencyHistory = Array.isArray(merged.coachTelemetry.consistencyHistory) ? merged.coachTelemetry.consistencyHistory : [];
-      merged.coachTelemetry.enduranceHistory = Array.isArray(merged.coachTelemetry.enduranceHistory) ? merged.coachTelemetry.enduranceHistory : [];
-      merged.coachTelemetry.completedTextIds = Array.isArray(merged.coachTelemetry.completedTextIds) ? merged.coachTelemetry.completedTextIds : [];
-      merged.coachTelemetry.textBestScores = (parsed.coachTelemetry && parsed.coachTelemetry.textBestScores) || {};
-      merged.coachTelemetry.favoriteTextIds = Array.isArray(merged.coachTelemetry.favoriteTextIds) ? merged.coachTelemetry.favoriteTextIds : [];
-      merged.coachTelemetry.dailyWorkout = Object.assign({}, def.coachTelemetry.dailyWorkout, (parsed.coachTelemetry && parsed.coachTelemetry.dailyWorkout) || {});
-      merged.customArchive = Array.isArray(parsed.customArchive) ? parsed.customArchive : [];
-      merged.keyStats = parsed.keyStats || {};
-      merged.lessonStars = parsed.lessonStars || {};
-      merged.history = Array.isArray(parsed.history) ? parsed.history : [];
-      merged.achievements = Array.isArray(parsed.achievements) ? parsed.achievements : [];
-      // Reset daily counter & daily coach workout if new day
-      const today = todayStr();
-      if (merged.dailyDate !== today) {
-        merged.dailyDate = today;
-        merged.dailyCompleted = 0;
+      if (raw) {
+        hadLocalRecord = true;
+        storageStatus.localStorageOk = true;
+        const parsed = JSON.parse(raw);
+        return mergeProfileData(parsed);
       }
-      if (merged.coachTelemetry.dailyWorkout.date !== today) {
-        merged.coachTelemetry.dailyWorkout = { date: today, completedSteps: [], bonusAwarded: false };
-      }
-      return merged;
     } catch (e) {
-      return createDefaultProfile();
+      storageStatus.localStorageOk = false;
+      storageStatus.lastError = (e && e.message) ? String(e.message) : 'localStorage read error';
+    }
+    const cookieData = readCookieBackup();
+    if (cookieData && typeof cookieData === 'object') {
+      return mergeProfileData(cookieData);
+    }
+    return createDefaultProfile();
+  }
+
+  function trimProfileForQuota(prof) {
+    if (Array.isArray(prof.history) && prof.history.length > 20) prof.history.length = 20;
+    if (Array.isArray(prof.customArchive) && prof.customArchive.length > 15) prof.customArchive.length = 15;
+    if (prof.coachTelemetry && prof.coachTelemetry.bigramStats) {
+      const keys = Object.keys(prof.coachTelemetry.bigramStats);
+      if (keys.length > 80) {
+        keys.sort((a, b) => prof.coachTelemetry.bigramStats[b].count - prof.coachTelemetry.bigramStats[a].count);
+        keys.slice(80).forEach(k => { delete prof.coachTelemetry.bigramStats[k]; });
+      }
     }
   }
 
   function save() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-    } catch (e) {}
+      storageStatus.localStorageOk = true;
+      storageStatus.lastError = '';
+    } catch (e) {
+      try {
+        trimProfileForQuota(profile);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+        storageStatus.localStorageOk = true;
+        storageStatus.lastError = '';
+      } catch (e2) {
+        storageStatus.localStorageOk = false;
+        storageStatus.lastError = (e2 && e2.message) ? String(e2.message) : 'localStorage write error';
+      }
+    }
+    writeCookieBackup(profile);
+    writeIdbBackup(profile);
+  }
+
+  let profile = load();
+  // Kritik düzeltme: İlk ziyarette oluşturulan varsayılan profil anında kaydedilsin ki
+  // her sayfa yenilemede yeni rastgele isim/avatar üretilmesin.
+  if (!hadLocalRecord) {
+    save();
+    hydrateFromIdb();
+  } else {
+    writeCookieBackup(profile);
+  }
+
+  // Sekmeler arası senkronizasyon ve sayfa kapanırken son kaydı güvenceye alma
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('storage', (e) => {
+      if (e && e.key === STORAGE_KEY && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          if (parsed && typeof parsed === 'object') {
+            profile = mergeProfileData(parsed);
+            writeCookieBackup(profile);
+            document.dispatchEvent(new CustomEvent('ka:profile-updated', { detail: profile }));
+          }
+        } catch (_) {}
+      }
+    });
+    window.addEventListener('pagehide', () => save());
+  }
+  if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') save();
+    });
+  }
+
+  function getStorageStatus() {
+    return Object.assign({}, storageStatus);
+  }
+
+  function exportProfileJson() {
+    return JSON.stringify(profile, null, 2);
+  }
+
+  function importProfileJson(rawText) {
+    try {
+      const parsed = JSON.parse(String(rawText || ''));
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return { ok: false, error: 'Geçersiz JSON dosyası.' };
+      }
+      if (typeof parsed.name !== 'string' && typeof parsed.xp !== 'number' && !Array.isArray(parsed.history)) {
+        return { ok: false, error: 'Bu dosya KatipPusula profil yedeği gibi görünmüyor.' };
+      }
+      profile = mergeProfileData(parsed);
+      save();
+      document.dispatchEvent(new CustomEvent('ka:profile-updated', { detail: profile }));
+      return { ok: true };
+    } catch (e) {
+      return { ok: false, error: 'JSON okunamadı: ' + ((e && e.message) || 'Bilinmeyen hata') };
+    }
   }
 
   function getProfile() {
@@ -540,6 +771,9 @@
     getCustomArchive,
     addCustomArchiveTexts,
     deleteCustomArchiveText,
+    getStorageStatus,
+    exportProfileJson,
+    importProfileJson,
     resetStats
   };
 })();

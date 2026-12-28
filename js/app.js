@@ -493,9 +493,16 @@
     const p = KA.storage.getProfile();
     const rk = KA.storage.getRankInfo(p.xp);
     const weakKeys = KA.storage.getWeakKeys(6);
+    const stStatus = (KA.storage.getStorageStatus && KA.storage.getStorageStatus()) || { localStorageOk: true };
 
     root.innerHTML = `
       <div class="profile-layout">
+        ${!stStatus.localStorageOk ? `
+          <div style="padding:12px 16px;border-radius:12px;border:1px solid #d97706;background:#fef3c7;color:#92400e;font-size:0.86rem;line-height:1.5">
+            <strong>⚠️ Tarayıcı Yerel Depolamayı Engelliyor:</strong> Gizli sekme veya tarayıcı ayarı nedeniyle ilerlemeniz kalıcı kaydedilemeyebilir.
+            Çalışmalarınızı kaybetmemek için aşağıdaki <strong>Yedeği İndir</strong> butonunu kullanabilirsiniz.
+          </div>
+        ` : ''}
         <!-- Identity & Rank Hero -->
         <div class="prof-hero">
           <div class="prof-id-block">
@@ -595,7 +602,10 @@
           </div>
         </div>
 
-        <div class="prof-danger-footer">
+        <div class="prof-danger-footer" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center">
+          <button class="btn-secondary btn-xs" id="prof-export-btn">💾 Yedeği İndir (JSON)</button>
+          <button class="btn-secondary btn-xs" id="prof-import-btn">📂 Yedek Yükle</button>
+          <input type="file" id="prof-import-file" accept=".json,application/json" style="display:none" />
           <button class="btn-ghost btn-xs" id="prof-reset-btn">🗑️ İstatistikleri Sıfırla</button>
         </div>
       </div>
@@ -615,13 +625,58 @@
       KA.storage.updateSettings({ avatar: next });
     });
 
-    root.querySelector('#prof-name-save').addEventListener('click', () => {
-      const val = root.querySelector('#prof-name-input').value.trim();
-      if (val.length >= 2) {
+    const nameInput = root.querySelector('#prof-name-input');
+    const saveName = (silent) => {
+      const val = (nameInput.value || '').trim();
+      if (val.length >= 2 && val !== KA.storage.getProfile().name) {
         KA.storage.updateSettings({ name: val });
-        showToast('✓', 'İsim güncellendi', `Yeni katip adın: ${val}`);
+        if (!silent) showToast('✓', 'İsim güncellendi', `Yeni katip adın: ${val}`);
+      }
+    };
+    root.querySelector('#prof-name-save').addEventListener('click', () => saveName(false));
+    nameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        saveName(false);
+        nameInput.blur();
       }
     });
+    nameInput.addEventListener('blur', () => saveName(false));
+
+    const exportBtn = root.querySelector('#prof-export-btn');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        if (!KA.storage.exportProfileJson) return;
+        const blob = new Blob([KA.storage.exportProfileJson()], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `katippusula-profil-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('💾', 'Yedek indirildi', 'Profil ve ilerlemeniz JSON olarak kaydedildi.');
+      });
+    }
+
+    const importBtn = root.querySelector('#prof-import-btn');
+    const importFile = root.querySelector('#prof-import-file');
+    if (importBtn && importFile) {
+      importBtn.addEventListener('click', () => importFile.click());
+      importFile.addEventListener('change', () => {
+        const file = importFile.files && importFile.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = KA.storage.importProfileJson(String(reader.result || ''));
+          if (res.ok) showToast('✓', 'Yedek yüklendi', 'Profiliniz ve ilerlemeniz geri yüklendi.');
+          else showToast('⚠️', 'Yedek yüklenemedi', res.error || 'Geçersiz dosya.');
+        };
+        reader.readAsText(file, 'utf-8');
+        importFile.value = '';
+      });
+    }
 
     root.querySelector('#hm-layout-toggle').addEventListener('click', (e) => {
       const btn = e.target.closest('.pill-btn');
