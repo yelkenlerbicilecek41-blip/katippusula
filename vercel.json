@@ -3,36 +3,69 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "snappy-gold-7csfmvu.tmp.now"
         }
       ],
-      "destination": "https://katippusula.com.tr/:path*",
+      "destination": "https://katippusula.com.tr/",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "snappy-gold-7csfmvu.tmp.now"
+        }
+      ],
+      "destination": "https://katippusula.com.tr/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "www.katippusula.com.tr"
         }
       ],
-      "destination": "https://katippusula.com.tr/:path*",
+      "destination": "https://katippusula.com.tr/",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.katippusula.com.tr"
+        }
+      ],
+      "destination": "https://katippusula.com.tr/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "katippusula.vercel.app"
         }
       ],
-      "destination": "https://katippusula.com.tr/:path*",
+      "destination": "https://katippusula.com.tr/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "katippusula.vercel.app"
+        }
+      ],
+      "destination": "https://katippusula.com.tr/:path+",
       "permanent": true
     }
   ],
