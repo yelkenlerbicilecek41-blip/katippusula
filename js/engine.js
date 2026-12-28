@@ -655,6 +655,9 @@
         <!-- Post-Exam Official Evaluation & Diff Report -->
         <div class="result-overlay hidden" id="prac-result"></div>
 
+        <!-- Real-time 3-Minute Leaderboard directly below writing area -->
+        <div id="prac-leaderboard-wrap" class="lb-mount zen-dim no-print"></div>
+
         <!-- Quick-Launch Discovery Strip -->
         <div class="discovery-strip zen-dim" id="prac-discovery">
           <button class="disc-card disc-coach" data-disc-tab="coach">
@@ -711,6 +714,10 @@
     }
     state.dom.guideWrap = root.querySelector('#prac-guide-wrap');
     state.dom.result = root.querySelector('#prac-result');
+    const lbWrap = root.querySelector('#prac-leaderboard-wrap');
+    if (lbWrap && KA.leaderboard && KA.leaderboard.mount) {
+      KA.leaderboard.mount(lbWrap);
+    }
     state.dom.customDrawer = root.querySelector('#prac-custom-drawer');
     state.dom.customInput = root.querySelector('#prac-custom-input');
     state.dom.customUntilEnd = root.querySelector('#prac-custom-until-end');
@@ -1620,6 +1627,15 @@
 
     if (activeAssignment && activeAssignment.workoutStepId) {
       KA.storage.completeWorkoutStep(activeAssignment.workoutStepId);
+    }
+
+    if (KA.leaderboard && KA.leaderboard.submitScore && state.durationSec === 180) {
+      KA.leaderboard.submitScore({
+        durationSec: state.durationSec,
+        correctWords: evalRes.correctWords,
+        wpm,
+        accuracy: evalRes.accuracy
+      });
     }
 
     if (passed) {

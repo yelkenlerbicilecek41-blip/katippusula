@@ -279,9 +279,10 @@
       };
     }
 
-    publish(topic, data) {
+    publish(topic, data, opts) {
       const mid = this.clientId.slice(-5) + '_' + Math.random().toString(36).slice(2, 8);
       const envelope = Object.assign({}, data, { _mid: mid });
+      const retain = Boolean(opts && opts.retain);
       // Mark seen so we don't double-process our own echo if broker loops it back
       // Note: listeners still receive messages from OTHER clients, and we filter senderId in room logic
       if (this.ws && this.ws.readyState === WebSocket.OPEN && this.connected) {
@@ -289,7 +290,8 @@
           const tBytes = encodeUtf8(topic);
           const pBytes = encoder.encode(JSON.stringify(envelope));
           const rem = new Uint8Array(encodeVarInt(tBytes.length + pBytes.length));
-          const pkt = concatBytes([new Uint8Array([0x30]), rem, tBytes, pBytes]);
+          const headerByte = retain ? 0x31 : 0x30;
+          const pkt = concatBytes([new Uint8Array([headerByte]), rem, tBytes, pBytes]);
           this.ws.send(pkt);
         } catch (e) {}
       }
@@ -298,6 +300,19 @@
           this.bc.postMessage({ topic, payload: envelope });
         } catch (e) {}
       }
+    }
+
+    _topicMatches(pattern, topic) {
+      if (pattern === topic) return true;
+      if (pattern.indexOf('+') === -1 && pattern.indexOf('#') === -1) return false;
+      const pParts = pattern.split('/');
+      const tParts = topic.split('/');
+      for (let i = 0; i < pParts.length; i++) {
+        if (pParts[i] === '#') return true;
+        if (i >= tParts.length) return false;
+        if (pParts[i] !== '+' && pParts[i] !== tParts[i]) return false;
+      }
+      return pParts.length === tParts.length;
     }
 
     _dispatch(topic, payload) {
@@ -309,11 +324,12 @@
           this.seenMids.delete(this.seenQueue.shift());
         }
       }
-      const set = this.listeners.get(topic);
-      if (!set) return;
-      set.forEach(fn => {
-        try { fn(payload); } catch (e) {}
-      });
+      for (const [pattern, set] of this.listeners.entries()) {
+        if (!this._topicMatches(pattern, topic)) continue;
+        set.forEach(fn => {
+          try { fn(payload, topic); } catch (e) {}
+        });
+      }
     }
   }
 
