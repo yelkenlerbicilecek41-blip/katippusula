@@ -6,7 +6,7 @@
     return str.toLocaleLowerCase('tr-TR');
   }
 
-  // Official 2026 BİGM Onparmak format: lowercase Turkish letters only, no punctuation, no digits
+  // Official 2027 BİGM Onparmak format: lowercase Turkish letters only, no punctuation, no digits
   function stripPunctuation(str) {
     return toTurkishLower(str)
       .replace(/[0-9.,;:!?""''"«»()\[\]{}–—\-…/\\]/g, ' ')

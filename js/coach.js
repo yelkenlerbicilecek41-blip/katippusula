@@ -474,7 +474,7 @@
       KA.app.switchTab('practice');
       KA.practice.loadCoachAssignment({
         title: `🏛️ 3 Dk PGM Sınavı — ${txt.code || 'PGM'}: ${txt.title}`,
-        subtitle: `Hedef: ${cp.targetWords3Min} kelime · 2026 Yönetmeliği (90 net · ≤%25 hata · maks 21 atlama)`,
+        subtitle: `Hedef: ${cp.targetWords3Min} kelime · 2027 Yönetmeliği (90 net · ≤%25 hata · maks 21 atlama)`,
         textObj: txt,
         durationSec: 180,
         imlali,

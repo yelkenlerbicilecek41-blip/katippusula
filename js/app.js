@@ -5,7 +5,7 @@
   let isBooting = true;
 
   const TAB_TITLES = {
-    practice: 'KatipPusula — 2026/2027 Zabıt Katipliği Klavye Sınavı Simülatörü',
+    practice: 'KatipPusula — 2027 Zabıt Katipliği Klavye Sınavı Simülatörü',
     coach: 'Kişisel Koç & Hata Analizi | KatipPusula',
     lessons: 'F & Q Klavye On Parmak Dersleri | KatipPusula',
     duel: 'Online Klavye Düellosu (1v1) | KatipPusula',
@@ -709,7 +709,7 @@
         <p><strong>KatipPusula</strong>, Adalet Bakanlığı Zabıt Katipliği uygulamalı klavye sınavına hazırlanan adaylar için geliştirilmiş tamamen ücretsiz, reklamsız yazım deneyimi odaklı bir çalışma, kişisel koçluk ve online düello platformudur.</p>
         <h3>Neden KatipPusula?</h3>
         <ul>
-          <li><strong>2026 Yönetmeliğine Tam Uyum:</strong> 3 dakika 90 net kelime barajı, %25 hata oranı sınırı ve maksimum 21 kelime atlama kuralıyla gerçek sınav deneyimi sunar.</li>
+          <li><strong>2027 Yönetmeliğine Tam Uyum:</strong> 3 dakika 90 net kelime barajı, %25 hata oranı sınırı ve maksimum 21 kelime atlama kuralıyla gerçek sınav deneyimi sunar.</li>
           <li><strong>BİGM Onparmak İki Kutulu Ekran:</strong> Kopyala/yapıştır korumalı, noktalama ve rakamsız imlasız mod, Kura Provası ve yazdırılabilir Resmi Sonuç Tutanağı içerir.</li>
           <li><strong>Sürtünmesiz ve Ücretsiz:</strong> Üyelik veya kurulum gerektirmeden tarayıcıdan anında F veya Q klavye çalışması yapabilirsiniz.</li>
         </ul>
@@ -718,7 +718,7 @@
     gizlilik: {
       title: '🔒 Gizlilik Politikası & KVKK Aydınlatma Metni',
       html: `
-        <p><em>Son güncelleme: 16 Aralık 2026</em></p>
+        <p><em>Son güncelleme: 28 Aralık 2026</em></p>
         <p>KatipPusula olarak ziyaretçilerimizin gizliliğine önem veriyoruz. Platformumuz üyelik veya kişisel kimlik bilgisi talep etmeden çalışır.</p>
         <h3>1. Yerel Depolama (LocalStorage)</h3>
         <p>Yazım hızınız (KPM), hata oranınız, çalıştığınız metin geçmişi, klavye tercihiniz ve ses ayarlarınız yalnızca kendi tarayıcınızın yerel belleğinde (<code>localStorage</code>) saklanır; sunucularımıza kişisel veri aktarılmaz.</p>

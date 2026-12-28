@@ -67,6 +67,16 @@
       ],
       "destination": "https://katippusula.com.tr/:path+",
       "permanent": true
+    },
+    {
+      "source": "/zabit-katipligi-mulakat-sorulari-2026",
+      "destination": "/2027-zabit-katipligi-mulakat-sorulari",
+      "permanent": true
+    },
+    {
+      "source": "/zabit-katibi-nasil-olunur-2026",
+      "destination": "/2027-zabit-katipligi-alimi-ve-sinav-rehberi",
+      "permanent": true
     }
   ],
   "headers": [

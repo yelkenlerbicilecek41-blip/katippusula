@@ -108,8 +108,8 @@
     return i === shorter.length;
   }
 
-  // 2026 Official Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği Thresholds
-  const OFFICIAL_RULES_2026 = {
+  // 2027 Official Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği Thresholds
+  const OFFICIAL_RULES_2027 = {
     BARAJ_WORDS_3MIN: 90,
     MAX_ERROR_RATIO_PCT: 25,   // Güncel yönetmelik: >%25 yanlış oranı = anlam bütünlüğü bozuldu (başarısız)
     MAX_SKIPPED_WORDS: 21      // Güncel yönetmelik: 22 ve üzeri kelime atlama = anlam bütünlüğü bozuldu (başarısız)
@@ -117,7 +117,7 @@
 
   function classifyWordError(typed, expected, imlali) {
     if (typed === expected) return 'ok';
-    // In 2026 PGM punctuation-free/digit-free mode, adding stray digits or punctuation = Karışık Hata
+    // In 2027 PGM punctuation-free/digit-free mode, adding stray digits or punctuation = Karışık Hata
     if (!imlali && /[^a-zçğıöşü]/.test(typed)) return 'mixed_error';
     if (isAdjacentTransposition(typed, expected)) return 'transposition';
     if (typed.length < expected.length && (isSubsequence(typed, expected) || levenshtein(typed, expected) <= 2)) {
@@ -562,10 +562,10 @@
           <!-- Official Console Header Bar -->
           <div class="ec-header">
             <div class="ec-id-block">
-              <span class="ec-seal">T.C. ADALET BAKANLIĞI · BİGM ONPARMAK SINAVI (2026)</span>
+              <span class="ec-seal">T.C. ADALET BAKANLIĞI · BİGM ONPARMAK SINAVI (2027)</span>
               <div class="ec-meta-row">
                 <strong id="prac-text-title">Metin yükleniyor...</strong>
-                <span class="ec-tag mono" id="ec-format-tag">2026 PGM · İmlasız · 300 Kelime</span>
+                <span class="ec-tag mono" id="ec-format-tag">2027 PGM · İmlasız · 300 Kelime</span>
               </div>
             </div>
 
@@ -588,10 +588,10 @@
             </div>
           </div>
 
-          <!-- Official 2026 Kura & Pre-Exam Keyboard Check Drawer -->
+          <!-- Official 2027 Kura & Pre-Exam Keyboard Check Drawer -->
           <div class="kura-overlay hidden" id="ec-kura-panel">
             <div class="kura-card">
-              <div class="kc-badge">🎰 RESMİ 2026 SINAV PROVASI · OTOMATİK KURA</div>
+              <div class="kc-badge">🎰 RESMİ 2027 SINAV PROVASI · OTOMATİK KURA</div>
               <h3 id="kc-status-title">Sistem PGM havuzundan otomatik metin seçti!</h3>
               <p id="kc-status-sub">Gerçek sınavdaki gibi metin sen başlatana kadar gizli tutulur. Aşağıda klavyeni test edip hazır olduğunda 3 dakikalık resmi sınava geçebilirsin.</p>
               <input type="text" id="kc-warmup-input" class="kc-warmup-input mono" autocomplete="off" spellcheck="false" placeholder="Klavye kontrolü için birkaç tuşa bas (örn: adalet bakanlığı zabıt katibi)..." />
@@ -607,7 +607,7 @@
             </div>
           </div>
 
-          <!-- Official 2026 Rules Status Micro-Strip -->
+          <!-- Official 2027 Rules Status Micro-Strip -->
           <div class="ec-rules-bar">
             <div class="ec-rule-pills">
               <span class="erp-item">Baraj: <strong>90 Doğru (Tekrarsız)</strong></span>
@@ -926,7 +926,7 @@
       focusTextarea();
     });
 
-    // 2026 Official Kura Rehearsal Modal
+    // 2027 Official Kura Rehearsal Modal
     const kuraPanel = root.querySelector('#ec-kura-panel');
     const kuraWarmup = root.querySelector('#kc-warmup-input');
     const kuraHallChk = root.querySelector('#kc-hall-check');
@@ -1561,14 +1561,14 @@
     const cpm = Math.round((rawTyped.length / elapsed) * 60);
     const projected3Min = state.durationSec === 180 ? evalRes.correctWords : Math.round(wpm * 3);
 
-    // Official 2026 Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği Pass Criteria
+    // Official 2027 Adalet Bakanlığı Memur Sınav, Atama ve Nakil Yönetmeliği Pass Criteria
     const critBaraj = state.durationSec === 180
-      ? evalRes.correctWords >= OFFICIAL_RULES_2026.BARAJ_WORDS_3MIN
-      : projected3Min >= OFFICIAL_RULES_2026.BARAJ_WORDS_3MIN;
-    const critErrorRatio = evalRes.errorRatioExact <= OFFICIAL_RULES_2026.MAX_ERROR_RATIO_PCT;
-    const critWordSkip = evalRes.skippedWords <= OFFICIAL_RULES_2026.MAX_SKIPPED_WORDS;
+      ? evalRes.correctWords >= OFFICIAL_RULES_2027.BARAJ_WORDS_3MIN
+      : projected3Min >= OFFICIAL_RULES_2027.BARAJ_WORDS_3MIN;
+    const critErrorRatio = evalRes.errorRatioExact <= OFFICIAL_RULES_2027.MAX_ERROR_RATIO_PCT;
+    const critWordSkip = evalRes.skippedWords <= OFFICIAL_RULES_2027.MAX_SKIPPED_WORDS;
     const critLineSkip = evalRes.skippedLines < 2;
-    // Per 2026 Yönetmelik: Baraj (90), <=%25 hata oranı, ve <=21 (22 altı) kelime atlama şartları esastır
+    // Per 2027 Yönetmelik: Baraj (90), <=%25 hata oranı, ve <=21 (22 altı) kelime atlama şartları esastır
     const passed = critBaraj && critErrorRatio && critWordSkip;
 
     // Final WPM point
@@ -1716,7 +1716,7 @@
 
     const failReasons = [];
     if (!r.critBaraj) failReasons.push(state.durationSec === 180 ? `90 net kelime barajı altı (${ev.correctWords}/90)` : `3 dk tahmini 90 barajı altı (${r.projected3Min})`);
-    if (!r.critErrorRatio) failReasons.push(`2026 %25 yanlış kelime sınırı aşıldı (%${ev.errorRatio})`);
+    if (!r.critErrorRatio) failReasons.push(`2027 %25 yanlış kelime sınırı aşıldı (%${ev.errorRatio})`);
     if (!r.critWordSkip) failReasons.push(`22+ kelime atlama nedeniyle anlam bütünlüğü bozuldu (${ev.skippedWords} atlama)`);
 
     const verdictHtml = r.passed
@@ -1763,7 +1763,7 @@
         <div class="tutanak-header">
           <div class="th-title">
             <strong>T.C. ADALET BAKANLIĞI · UYGULAMALI KLAVYE SINAVI SONUÇ TUTANAĞI</strong>
-            <small>BİGM Onparmak 2026 Yönetmelik Simülasyonu · Kelime Bazlı Değerlendirme Esastır</small>
+            <small>BİGM Onparmak 2027 Yönetmelik Simülasyonu · Kelime Bazlı Değerlendirme Esastır</small>
           </div>
           <div class="th-meta mono">
             <span>Aday: <strong>${escapeHtml(prof.name)}</strong></span>
@@ -1778,14 +1778,14 @@
           <span class="xp-pill">+${r.xpGain} XP</span>
         </div>
 
-        <!-- Official 2026 Regulations Criteria Grid -->
+        <!-- Official 2027 Regulations Criteria Grid -->
         <div class="official-criteria-grid">
           <div class="oc-pill ${r.critBaraj ? 'oc-pass' : 'oc-fail'}">
             <span>${r.critBaraj ? '✓' : '✕'} 90 Kelime Barajı (Tekrarsız)</span>
             <strong class="mono">${state.durationSec === 180 ? `${ev.correctWords} / 90` : `~${r.projected3Min} / 90`}</strong>
           </div>
           <div class="oc-pill ${r.critErrorRatio ? 'oc-pass' : 'oc-fail'}">
-            <span>${r.critErrorRatio ? '✓' : '✕'} 2026 %25 Hata Sınırı</span>
+            <span>${r.critErrorRatio ? '✓' : '✕'} 2027 %25 Hata Sınırı</span>
             <strong class="mono">%${ev.errorRatio} / %25</strong>
           </div>
           <div class="oc-pill ${r.critWordSkip ? 'oc-pass' : 'oc-fail'}">
@@ -1879,7 +1879,7 @@
         const shareUrl = window.location.origin && window.location.origin.startsWith('http')
           ? window.location.origin
           : 'KatipPusula';
-        const msg = `⚖️ KatipPusula 2026 Sınav Simülasyonunda ${ev.correctWords} net kelime (%${ev.accuracy} doğruluk, ${r.wpm} KPM) yazdım! Sen kaç yaparsın? 👉 ${shareUrl}`;
+        const msg = `⚖️ KatipPusula 2027 Sınav Simülasyonunda ${ev.correctWords} net kelime (%${ev.accuracy} doğruluk, ${r.wpm} KPM) yazdım! Sen kaç yaparsın? 👉 ${shareUrl}`;
         if (navigator.share) {
           navigator.share({ title: 'KatipPusula Sınav Sonucum', text: msg, url: shareUrl }).catch(() => {});
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
