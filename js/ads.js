@@ -373,6 +373,7 @@
     const bar = document.createElement('div');
     bar.id = 'ka-cookie-banner';
     bar.className = 'ka-cookie-modal no-print';
+    bar.setAttribute('data-nosnippet', '');
     bar.setAttribute('role', 'dialog');
     bar.setAttribute('aria-modal', 'true');
     bar.setAttribute('aria-label', 'Çerez ve Gizlilik Tercihi Zorunludur');

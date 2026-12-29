@@ -1170,9 +1170,11 @@
   }
 
   function syncPracticeRoute(mode, extra) {
+    // İlk açılışta (boot / Googlebot taraması) ana sayfanın SEO <title> ve "/" URL'sini bozma
+    if (state.suppressRoutePush) return;
     if (!KA.ads || !KA.ads.syncRoute) return;
     const info = getPracticeRouteInfo(mode, extra);
-    KA.ads.syncRoute(info.url, info.title, { replace: Boolean(state.suppressRoutePush) });
+    KA.ads.syncRoute(info.url, info.title, { replace: false });
   }
 
   // ======================================================

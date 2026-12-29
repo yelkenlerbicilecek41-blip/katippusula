@@ -95,7 +95,7 @@
       ]
     },
     {
-      "source": "/(logo-icon|og-image|logo)\\.png",
+      "source": "/(favicon\\.ico|favicon-(48x48|96x96|192x192)\\.png|logo-icon\\.png|og-image\\.png|logo\\.png)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
       ]
